@@ -1,0 +1,3459 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!--report-src--><title>Short Stories: AI or Human?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&amp;display=swap">
+<style>
+/* Layout: sticky chip nav over full-width bands; prose sits in a ~66ch column, figures widen to 1040px */
+:root{
+  --bg:#f3f4f7; --surface:#ffffff; --surface-2:#e9ebf0; --ink:#15171c; --ink-2:#4a4f5d; --muted:#737885;
+  --line:#dcdfe6; --line-2:#c2c6d0;
+  --human:#2a78d6; --ai:#eb6834; --human-soft:#c8dbf5; --ai-soft:#f7d4c4; --bar:#5a6375;
+  --ok:#0b7a39; --warn:#8f5f00; --bad:#c2392b; --on-fill:#ffffff;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --wide:1040px; --read:680px; --r:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1015; --surface:#171a21; --surface-2:#232731; --ink:#eef0f5; --ink-2:#b7bcc9; --muted:#8c91a0;
+    --line:#2a2f39; --line-2:#3e4451;
+    --human:#3987e5; --ai:#d95926; --human-soft:#1d3456; --ai-soft:#4a2819; --bar:#9ba4b8;
+    --ok:#4cc27a; --warn:#e3a92b; --bad:#f0705f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1015; --surface:#171a21; --surface-2:#232731; --ink:#eef0f5; --ink-2:#b7bcc9; --muted:#8c91a0;
+  --line:#2a2f39; --line-2:#3e4451;
+  --human:#3987e5; --ai:#d95926; --human-soft:#1d3456; --ai-soft:#4a2819; --bar:#9ba4b8;
+  --ok:#4cc27a; --warn:#e3a92b; --bad:#f0705f; color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit}
+p{margin:0 0 1em}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;text-wrap:balance;font-weight:700}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+.wrap{max-width:var(--wide);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.prose{max-width:var(--read)}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font:500 12px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.lead{font-size:clamp(18px,2.2vw,20px);color:var(--ink-2)}
+.muted{color:var(--muted)}
+.small{font-size:14px;line-height:1.5}
+.note{font:400 13px/1.5 var(--f-mono);color:var(--muted)}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.brand{font:700 16px var(--f-display);white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font:500 14px var(--f-display);padding:6px 11px;border-radius:999px;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.nav a:hover{background:var(--surface-2);color:var(--ink)}
+.nav a.on{background:var(--ink);color:var(--bg)}
+@media (max-width:760px){.brand{display:none}.nav{margin-left:0}}
+
+/* ---------- sections ---------- */
+section{padding-block:64px;scroll-margin-top:60px}
+section + section{border-top:1px solid var(--line)}
+section h2{font-size:clamp(30px,4.6vw,44px);line-height:1.05;letter-spacing:-.025em;margin-bottom:18px}
+h3{font-size:22px;letter-spacing:-.01em;line-height:1.2;margin-bottom:8px}
+.sub-h{margin-top:48px}
+.stack{display:grid;gap:24px}
+
+/* ---------- hero ---------- */
+.hero{padding-block:48px 56px}
+.hero h1{font-size:clamp(44px,9vw,96px);line-height:.95;letter-spacing:-.04em;font-weight:800;margin:6px 0 20px}
+.hero h1 .pre{display:block;font-size:.42em;letter-spacing:-.02em;font-weight:600;color:var(--ink-2);margin-bottom:.12em}
+.hero h1 .u-ai{text-decoration:underline;text-decoration-color:var(--ai);text-decoration-thickness:.09em;text-underline-offset:.08em}
+.hero h1 .u-h{text-decoration:underline;text-decoration-color:var(--human);text-decoration-thickness:.09em;text-underline-offset:.08em}
+.byline{font:500 15px var(--f-display);color:var(--ink-2);margin-bottom:18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 0;padding:0}
+.facts div{display:flex;flex-direction:column}
+.facts dt{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:0;font:700 26px/1.2 var(--f-display)}
+.facts dd small{font:500 13px var(--f-display);color:var(--ink-2);margin-left:4px}
+
+/* taste test */
+.test{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.test-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.test-head h2{font-size:24px;margin:0;letter-spacing:-.01em}
+.test-head p{margin:4px 0 0;color:var(--ink-2);font-size:15px;max-width:58ch}
+.samples{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:520px){.samples{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:920px){.samples{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sample{border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg);position:relative;overflow:hidden;min-width:0}
+.sample::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--line-2)}
+.sample.rev.human::before{background:var(--human)}
+.sample.rev.ai::before{background:var(--ai)}
+.sample-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sample-num{font:800 44px/1 var(--f-display);letter-spacing:-.03em}
+.sample-num span{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.readlink{font:500 13px var(--f-display);color:var(--ink-2);text-underline-offset:3px}
+.readlink:hover{color:var(--ink)}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font:500 14px var(--f-display);cursor:pointer;color:var(--ink-2)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.guess{display:flex}
+.guess button{flex:1}
+.answer{border-top:1px dashed var(--line-2);padding-top:12px;font-size:14px;line-height:1.45;display:grid;gap:8px}
+.answer .type{display:flex;align-items:center;gap:6px;font:700 15px var(--f-display)}
+.answer .src{color:var(--ink-2)}
+.answer .kv{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:13px;color:var(--ink-2)}
+.answer .kv b{color:var(--ink);font-weight:600}
+.verdict{font:600 13px var(--f-display);display:inline-flex;align-items:center;gap:6px}
+.verdict.right{color:var(--ok)} .verdict.wrong{color:var(--bad)}
+.test-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:18px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 18px;font:600 15px var(--f-display);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn:hover{opacity:.9}
+#score{font:500 15px var(--f-display);color:var(--ink-2)}
+
+/* markers */
+.mk{display:inline-block;vertical-align:-2px;flex:none;overflow:visible}
+.mk.human{fill:var(--human)} .mk.ai{fill:var(--ai)}
+.mk .ring{stroke:var(--surface);stroke-width:2}
+.mk text{fill:var(--on-fill);font:600 9px var(--f-mono);stroke:none}
+.tag{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+
+/* ---------- overview ---------- */
+.compare{display:grid;gap:16px;grid-template-columns:1fr;margin-top:28px}
+@media (min-width:760px){.compare{grid-template-columns:1fr 1fr}}
+.cbox{border-radius:var(--r);padding:20px 22px;border:1px solid var(--line);background:var(--surface);min-width:0}
+.cbox h3{font-size:18px;display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.cbox ul{margin:10px 0 0;padding-left:20px;display:grid;gap:8px}
+.pill{font:600 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid currentColor}
+.pill.bad{color:var(--bad)} .pill.ok{color:var(--ok)} .pill.warn{color:var(--warn)} .pill.neutral{color:var(--muted)}
+
+/* ---------- process ---------- */
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:28px 0 0;padding:0;list-style:none}
+.stages button{width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;position:relative}
+.stages button .n{font:500 12px var(--f-mono);color:var(--muted)}
+.stages button .t{font:700 18px var(--f-display)}
+.stages button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stages button[aria-selected="true"] .n{color:var(--bg);opacity:.7}
+@media (max-width:560px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.stages button{padding:10px 12px}.stages button .t{font-size:16px}}
+.panel{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.panel h3{margin-bottom:12px}
+.cols{display:grid;gap:24px;grid-template-columns:1fr}
+@media (min-width:820px){.cols{grid-template-columns:1.25fr 1fr}}
+.cols > *{min-width:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:st}
+.steps li{position:relative;padding:0 0 16px 40px;font-size:16px;line-height:1.5}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--surface-2);font:600 12px/26px var(--f-mono);text-align:center;color:var(--ink-2)}
+.steps li::after{content:"";position:absolute;left:12.5px;top:30px;bottom:4px;width:1px;background:var(--line-2)}
+.steps li:last-child::after{display:none}
+.steps li b{font-family:var(--f-display)}
+.aside{background:var(--bg);border-radius:var(--r);padding:16px 18px;font-size:15px;line-height:1.55}
+.aside h4{font-size:15px;margin-bottom:6px}
+.timeline{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
+.timeline button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;cursor:pointer;font:500 13px var(--f-display);display:flex;align-items:center;gap:6px}
+.timeline button .n{font:500 11px var(--f-mono);color:var(--muted)}
+.timeline button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.timeline button[aria-pressed="true"] .n{color:var(--bg);opacity:.7}
+.tl-detail{background:var(--bg);border-radius:var(--r);padding:16px 18px;font-size:15px;min-height:96px}
+.tl-detail h4{font-size:16px;margin-bottom:6px}
+.tl-detail ul{margin:0;padding-left:18px}
+.statements{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.statements li{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline;font-size:15px;line-height:1.45;padding:8px 0;border-bottom:1px solid var(--line)}
+.statements li:last-child{border-bottom:0}
+.statements .cat{font:600 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.likert{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap}
+.likert span{flex:1;min-width:52px;text-align:center;border:1px solid var(--line-2);border-radius:6px;padding:6px 4px;font:500 12px/1.25 var(--f-display);color:var(--ink-2)}
+.likert span b{display:block;font:700 16px var(--f-display);color:var(--ink)}
+.flowmini{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 12px}
+.flowmini span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:500 13px var(--f-display)}
+.flowmini i{font-style:normal;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:0;font:600 15px var(--f-display);text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink)}
+
+/* ---------- figures ---------- */
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:24px;min-width:0}
+.fig-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.fig-head h3{margin:0 0 4px}
+.fig-head p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.45;max-width:60ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 13px var(--f-display);color:var(--ink-2);align-items:center}
+.legend .k{display:inline-flex;align-items:center;gap:6px}
+.chipset{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:5px 11px 5px 9px;font:500 13px var(--f-display);cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+.chip[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:var(--surface-2)}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:520px){.fig,.panel,.test{padding:16px}.bar-row{grid-template-columns:minmax(84px,120px) 1fr;gap:10px}}
+
+/* bar charts */
+.bars{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(96px,150px) 1fr;gap:12px;align-items:center}
+.bar-label{font:500 14px/1.25 var(--f-display);color:var(--ink-2);display:flex;align-items:center;gap:6px;min-width:0}
+.bar-track{position:relative;height:22px;margin-right:92px}
+.bar-fill{position:absolute;left:0;top:2px;height:18px;border-radius:0 4px 4px 0;background:var(--bar);min-width:2px;transition:width .4s ease}
+.bar-fill.human{background:var(--human)} .bar-fill.ai{background:var(--ai)}
+.bar-val{position:absolute;top:50%;transform:translateY(-50%);font:500 13px var(--f-mono);color:var(--ink-2);white-space:nowrap;padding-left:8px;font-variant-numeric:tabular-nums}
+.bar-val b{color:var(--ink);font-weight:600}
+.takeaway{margin-top:16px;font:500 15px var(--f-display);color:var(--ink)}
+
+/* dot plot */
+.dp{display:grid;gap:4px}
+.dp-axis,.dp-row{display:grid;grid-template-columns:108px 1fr;gap:12px;align-items:center}
+.dp-axis{height:18px;margin-bottom:4px}
+.dp-cat{font:700 14px var(--f-display);margin-top:10px;padding-bottom:2px}
+.dp-cat:first-of-type{margin-top:0}
+.dp-label{font:500 13px var(--f-display);color:var(--ink-2);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.track{position:relative;height:24px}
+.track .inner{position:absolute;inset:0 46px 0 0}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.tick{position:absolute;transform:translateX(-50%);font:400 11px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums;top:0}
+.stem{position:absolute;left:0;top:50%;height:1px;background:var(--line-2)}
+.dot{position:absolute;top:50%;transform:translate(-50%,-50%);border:0;background:none;padding:6px;cursor:default;line-height:0;border-radius:50%}
+.dot .mk .ring{stroke:var(--surface)}
+.dval{position:absolute;top:50%;transform:translateY(-50%);font:500 12px var(--f-mono);color:var(--ink);padding-left:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dp[data-focus] .dp-row{opacity:.22;transition:opacity .2s}
+.ci{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--ink-2);opacity:.6;pointer-events:none}
+.ci::before,.ci::after{content:"";position:absolute;top:-4px;width:2px;height:10px;background:inherit}
+.ci::before{left:-1px}.ci::after{right:-1px}
+.bar-ci{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--ink);opacity:.55;pointer-events:none}
+.bar-ci::before,.bar-ci::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:inherit}
+.bar-ci::before{left:-1px}.bar-ci::after{right:-1px}
+.dp[data-focus="1"] .dp-row[data-s="1"],.dp[data-focus="2"] .dp-row[data-s="2"],.dp[data-focus="3"] .dp-row[data-s="3"],.dp[data-focus="4"] .dp-row[data-s="4"]{opacity:1}
+@media (max-width:480px){.dp-axis,.dp-row{grid-template-columns:84px 1fr;gap:8px}.dp-label .ty{display:none}}
+
+table.data{border-collapse:collapse;width:100%;font:400 14px var(--f-mono);font-variant-numeric:tabular-nums}
+table.data th,table.data td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.data th{font:600 12px var(--f-display);color:var(--ink-2);text-align:right}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data tbody th{font:500 13px var(--f-display);color:var(--ink)}
+
+/* tiles */
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+.tile{background:var(--bg);border-radius:var(--r);padding:14px 16px;min-width:0}
+.tile .l{font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.tile .v{font:700 32px/1.15 var(--f-display);margin-top:4px}
+.tile .s{font-size:13px;color:var(--ink-2);line-height:1.4}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}.tile .v{font-size:28px}}
+
+/* heatmap explorer */
+.ctrl-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:16px}
+.ctrl-row .lbl{font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hm{display:grid;grid-template-columns:96px repeat(7,minmax(48px,1fr));gap:4px;min-width:470px}
+.hm .hd{font:600 12px var(--f-display);color:var(--ink-2);text-align:center;padding:4px 0;align-self:end}
+.hm .hd .s{display:none}
+@media (max-width:560px){.hm .hd .l{display:none}.hm .hd .s{display:inline}.hm{grid-template-columns:72px repeat(7,minmax(0,1fr));gap:3px;min-width:320px}.hm .rl{padding:4px 2px;gap:2px}.hm .rl .vs{font-size:11px}.cell{min-width:0;padding:7px 1px}.cell .p{font-size:10.5px}.cell .w{font-size:11px}}
+.hm .rl{border:1px solid transparent;background:none;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:4px;font:600 13px var(--f-display);padding:4px 6px;text-align:left;white-space:nowrap}
+.hm .rl .vs{font-weight:400;color:var(--muted);font-size:12px}
+.hm .rl[aria-pressed="true"]{border-color:var(--ink);background:var(--surface-2)}
+.cell{border:0;border-radius:6px;padding:7px 2px;cursor:pointer;text-align:center;font-family:var(--f-mono);line-height:1.2;background:var(--surface-2);color:var(--muted);outline-offset:1px}
+.cell .w{display:block;font:600 12px var(--f-display)}
+.cell .p{display:block;font-size:11.5px;font-variant-numeric:tabular-nums}
+.cell.sig.human{background:var(--human);color:var(--on-fill)}
+.cell.sig.ai{background:var(--ai);color:var(--on-fill)}
+.cell.border.human{background:var(--human-soft);color:var(--ink)}
+.cell.border.ai{background:var(--ai-soft);color:var(--ink)}
+.cell.sel{box-shadow:0 0 0 2px var(--ink)}
+.row-sel{box-shadow:inset 0 0 0 1px var(--ink)}
+.hm-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font:500 13px var(--f-display);color:var(--ink-2)}
+.hm-legend .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.detail{margin-top:18px;border-top:1px solid var(--line);padding-top:18px;display:grid;gap:18px}
+.detail-title{font:700 19px var(--f-display);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.detail-grid{display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:820px){.detail-grid{grid-template-columns:1fr 1fr}}
+.detail-grid > *{min-width:0}
+.tests{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tests li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tests li span:first-child{font:500 15px var(--f-display)}
+.pv{font:500 14px var(--f-mono);font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:8px}
+.sigdot{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex:none;font:600 11px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid currentColor}
+.sigdot.sig{color:var(--ok)} .sigdot.border{color:var(--warn)} .sigdot.ns{color:var(--muted)}
+.segbar{display:flex;gap:2px;height:28px;margin:8px 0 8px}
+.segbar div{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font:600 13px var(--f-mono);color:var(--on-fill);min-width:0;overflow:visible;white-space:nowrap}
+.segbar .tie{background:var(--surface-2);color:var(--ink-2)}
+.seg-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 13px var(--f-display);color:var(--ink-2)}
+.seg-legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.minihead{font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+/* subgroup plot */
+.sg{display:grid;gap:0}
+.sg-row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;min-height:62px;border-bottom:1px solid var(--line)}
+.sg-row:last-child{border-bottom:0}
+.sg-row.axis{min-height:24px;border-bottom:0}
+.sg-label{font:600 14px/1.3 var(--f-display)}
+.sg-label small{display:block;font:400 12px var(--f-mono);color:var(--muted)}
+.sg .track{height:62px}
+.sg .track .inner{inset:0 14px 0 14px}
+.sg-line{position:absolute;top:50%;height:2px;background:var(--line-2);transform:translateY(-50%)}
+.sg .dot{padding:2px}
+.sg .dot.h{top:calc(50% - 11px)}
+.sg .dot.a{top:calc(50% + 11px)}
+@media (max-width:480px){.sg-row{grid-template-columns:92px 1fr;gap:8px}.sg-label{font-size:13px}}
+.gtest{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:16px;padding:12px 14px;background:var(--bg);border-radius:var(--r);font-size:15px}
+.gtest .pv{font-size:14px}
+
+/* methods */
+.acc{display:grid;gap:10px;margin-top:24px}
+details.m{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0}
+details.m summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+details.m summary::-webkit-details-marker{display:none}
+details.m summary h3{font-size:19px;margin:0}
+details.m summary .what{font-size:14px;color:var(--ink-2);display:block;font-family:var(--f-body);font-weight:400;margin-top:2px}
+details.m summary .chev{flex:none;width:28px;height:28px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;transition:transform .2s}
+details.m[open] summary .chev{transform:rotate(180deg)}
+details.m .body{padding:0 20px 20px;display:grid;gap:14px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checks li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.45}
+.checks .pill{margin-top:1px;min-width:92px;justify-content:center}
+.holm{background:var(--bg);border-radius:var(--r);padding:16px 18px}
+.holm label{font:600 14px var(--f-display);display:block;margin-bottom:8px}
+.holm input[type=range]{width:100%;accent-color:var(--ink)}
+.meter{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin:10px 0 6px}
+.meter div{height:100%;background:var(--bad);border-radius:999px;transition:width .2s}
+.holm .big{font:700 26px var(--f-display)}
+
+/* cards */
+.cards{display:grid;gap:14px;grid-template-columns:1fr;margin-top:24px}
+@media (min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;min-width:0}
+.card h3{font-size:19px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card p{font-size:16px;line-height:1.55}
+.card p:last-child{margin-bottom:0}
+.card .next{font:500 14px var(--f-display);color:var(--ink-2);border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.quote{border-left:3px solid var(--ink);padding:4px 0 4px 18px;margin:28px 0;font:italic 500 clamp(19px,2.4vw,23px)/1.45 var(--f-body)}
+.quote cite{display:block;font:500 13px var(--f-mono);font-style:normal;color:var(--muted);margin-top:8px}
+.bullets{margin:0;padding-left:20px;display:grid;gap:8px}
+.conc{display:grid;gap:0;margin-top:24px}
+.conc article{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:20px 0;border-top:1px solid var(--line)}
+@media (min-width:760px){.conc article{grid-template-columns:260px minmax(0,1fr);gap:28px}}
+.conc h3{font-size:20px}
+.conc p{margin:0 0 .6em}
+
+/* reader quotes */
+.qgrid{display:grid;gap:14px;grid-template-columns:1fr;margin-top:24px}
+@media (min-width:760px){.qgrid{grid-template-columns:1fr 1fr}.qcard.wide{grid-column:1/-1}}
+.qcard{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.qcard .qwho{margin:0;font:500 12px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ai)}
+.qcard blockquote{margin:0;font:italic 500 clamp(19px,2.2vw,22px)/1.45 var(--f-body);color:var(--ink)}
+.qcard .ctx{margin:auto 0 0;font:500 14px/1.45 var(--f-display);color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px}
+
+footer{border-top:1px solid var(--line);padding-block:32px 48px;font-size:14px;color:var(--ink-2)}
+footer .wrap{display:grid;gap:8px}
+
+/* tooltip */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font:500 13px/1.4 var(--f-display);padding:7px 10px;border-radius:8px;max-width:260px;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#overview"><svg class="mk human" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="8" r="7"></circle></svg><svg class="mk ai" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 0.5 L15.5 8 L8 15.5 L0.5 8Z"></path></svg>AI or human?</a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#overview" class="on">Overview</a>
+      <a href="#process">Process</a>
+      <a href="#readers">Readers</a>
+      <a href="#methods">Tests</a>
+      <a href="#results">Results</a>
+      <a href="#groups">Reader groups</a>
+      <a href="#quotes">Quotes</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#conclusions">Conclusions</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO / OVERVIEW ================= -->
+<section class="hero" id="overview">
+  <div class="wrap">
+    <h1><span class="pre">Short stories:</span><span class="u-ai">AI</span> or <span class="u-h">human?</span></h1>
+    <p class="byline">By Jackson, Khalid &amp; Xitiz</p>
+    <div class="prose">
+      <p class="lead">We picked four short stories: two classics by famous authors and two written by AI. Readers rated each one without being told that any of them were AI. Would they rate the AI stories lower?</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Readers</dt><dd>55</dd></div>
+      <div><dt>Stories</dt><dd>4<small>2 human · 2 AI</small></dd></div>
+      <div><dt>Statements per story</dt><dd>6<small>rated 1–5</small></dd></div>
+      <div><dt>Statistical tests</dt><dd>4<small>+ Holm correction</small></dd></div>
+    </dl>
+
+    <div class="test" id="tastetest">
+      <div class="test-head">
+        <div>
+          <h2>Try it yourself</h2>
+          <p>Our readers weren't told which stories were AI. Can you tell? Open a story and mark it Human or AI. Then reveal the answers to see how our readers rated each one.</p>
+        </div>
+      </div>
+      <div class="samples" id="samples"></div>
+      <div class="test-foot">
+        <button class="btn" id="reveal" type="button">Reveal answers</button>
+        <span id="score" aria-live="polite">Mark each story first, or skip straight to the answers.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="abstract">
+  <div class="wrap">
+    <p class="eyebrow">Abstract</p>
+    <h2>Can readers notice a quality difference?</h2>
+    <div class="prose">
+      <p>We wanted to find out whether people notice a difference in quality between classic short stories by famous authors and short stories written by AI. We weren't testing whether readers could <em>spot</em> the AI stories. We just wanted to know: if readers had no idea any of the stories were AI, would they rate them lower?</p>
+      <p>We made a survey and shared it with people we knew and on Prolific, a site that pays people to take part in research. We ended up with 55 responses after removing two low-effort ones from Prolific. A presurvey asked about age, education and how well versed each reader is in literature. A post-survey asked about AI literacy (how well they can detect AI writing) and their LLM use. In between, each reader read four stories and rated each one on six statements (understanding, tension, characters, connection, language, ending) on a 1–5 Likert scale.</p>
+    </div>
+    <div class="compare">
+      <div class="cbox">
+        <h3>What we expected</h3>
+        <ul>
+          <li>Readers <b>not</b> well versed in literature would rate human and AI stories about the same, with no significant difference.</li>
+          <li>Readers <b>well</b> versed in literature would rate the human stories significantly higher.</li>
+        </ul>
+      </div>
+      <div class="cbox">
+        <h3>What we found</h3>
+        <ul>
+          <li>Story 4, an <b>AI</b> story, had the highest average rating in both literature-background groups and was the most common favorite (22 of 55).</li>
+          <li>Readers with lower and higher literature backgrounds didn't differ significantly in how they rated the four stories (p = .456).</li>
+          <li>Across all readers, the two human stories together were not rated statistically differently from the two AI stories together (p = .36).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process">
+  <div class="wrap">
+    <p class="eyebrow">How the study worked</p>
+    <h2>What we did</h2>
+    <div class="prose"><p class="lead">The project had four stages. Click on one for the details.</p></div>
+    <ul class="stages" role="tablist" aria-label="Study stages">
+      <li><button role="tab" id="st-1" aria-selected="true" aria-controls="sp-1" data-stage="1"><span class="n">01</span><span class="t">Stories</span></button></li>
+      <li><button role="tab" id="st-2" aria-selected="false" aria-controls="sp-2" data-stage="2"><span class="n">02</span><span class="t">Survey</span></button></li>
+      <li><button role="tab" id="st-3" aria-selected="false" aria-controls="sp-3" data-stage="3"><span class="n">03</span><span class="t">Analysis</span></button></li>
+      <li><button role="tab" id="st-4" aria-selected="false" aria-controls="sp-4" data-stage="4"><span class="n">04</span><span class="t">Conclusion</span></button></li>
+    </ul>
+
+    <div class="panel" role="tabpanel" id="sp-1" aria-labelledby="st-1">
+      <div class="cols">
+        <div>
+          <h3>Making the two AI stories</h3>
+          <ol class="steps">
+            <li><b>One really long prompt to Claude.</b> We tried ChatGPT too, but its stories were a lot weaker when we read them.</li>
+            <li><b>The first drafts were bad.</b> They were full of short, choppy sentences. When we asked the AI to write like an author from the 1800s, the writing sounded a lot more "natural" to us.</li>
+            <li><b>Plan before writing.</b> We told Claude <em>not</em> to write the story yet. Instead, it had to come up with an idea and tell us which author's stories it wanted as PDFs.</li>
+            <li><b>Write in that author's style.</b> We sent the prompt again with PDFs of that author's short stories.</li>
+            <li><b>AI review.</b> ChatGPT gave feedback on each draft, and Claude revised it based on that.</li>
+            <li><b>Human review.</b> An expos teacher told us which AI stories to keep and how to improve them.</li>
+            <li><b>Cut down to two.</b> We dropped a lot of stories and kept <b>Story 2</b> ("Milk Teeth", in Mary Wilkins Freeman's style) and <b>Story 4</b> ("The Lift", in Katherine Mansfield's style).</li>
+          </ol>
+        </div>
+        <div class="stack">
+          <div class="aside">
+            <h4>Choosing the two human stories</h4>
+            <p style="margin:0"><b>Story 1</b> and <b>Story 3</b> are published classics, one by Kate Chopin and one by Ernest Hemingway. We picked stories that were short and obscure enough that most readers wouldn't recognize them. They also had to be in the public domain.</p>
+          </div>
+          <div class="aside">
+            <h4>Why the selection matters</h4>
+            <p style="margin:0">The classics are lesser known, and the AI stories went through several rounds of revision. So we're really comparing published fiction with AI stories made for this study. The four stories also have different plots, styles and characters. A difference in ratings could come from those things and not only from who wrote them.</p>
+          </div>
+          <div class="aside">
+            <h4>Read the stories</h4>
+            <div class="chipset" id="storylinks"></div>
+            <p class="note" style="margin:8px 0 0">Opens our Google Drive copies.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="sp-2" aria-labelledby="st-2" hidden="">
+      <div class="cols">
+        <div>
+          <h3>Seven sections, in order</h3>
+          <div class="timeline" id="timeline" role="group" aria-label="Survey sections"></div>
+          <div class="tl-detail" id="tl-detail" aria-live="polite"></div>
+          <p class="small muted" style="margin-top:14px">We shared the survey with people we knew and through Prolific. 55 responses are included (18 from Prolific), after we removed two low-effort Prolific responses.</p>
+        </div>
+        <div>
+          <h3>The six statements</h3>
+          <p class="small muted" style="margin-bottom:10px">Readers rated these statements after every story on a scale of 1 to 5, which we used to assess literary quality. We consulted a Harvard English preceptor who agreed these statements encapsulated literary quality pretty well. The short names are what we call each category in the results.</p>
+          <ol class="statements">
+            <li><span class="cat">Understanding</span><span>I understood the story extremely well.</span></li>
+            <li><span class="cat">Tension</span><span>The story created tension and made me want to know what would happen next.</span></li>
+            <li><span class="cat">Characters</span><span>The characters felt believable and had understandable motivations.</span></li>
+            <li><span class="cat">Connection</span><span>The story made me feel something strongly.</span></li>
+            <li><span class="cat">Language</span><span>The language was effective and enjoyable to read.</span></li>
+            <li><span class="cat">Ending</span><span>The ending felt satisfying in relation to the rest of the story.</span></li>
+          </ol>
+          <div class="likert" aria-label="Rating scale">
+            <span><b>1</b>Strongly disagree</span><span><b>2</b></span><span><b>3</b></span><span><b>4</b></span><span><b>5</b>Strongly agree</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="sp-3" aria-labelledby="st-3" hidden="">
+      <div class="cols">
+        <div>
+          <h3>Comparing stories two at a time</h3>
+          <p>We compared every pair of stories, six pairs in all, on each category and on the overall score (the average of all six statements).</p>
+          <p>We ran four different tests, since each one makes different assumptions about the ratings. Hotelling's T² looks at all six statements at once, so we only used it to compare whole stories, not single statements. Because we ran so many comparisons, we Holm-corrected the p-values.</p>
+          <div class="chipset">
+            <button class="chip" type="button" data-goto="methods">Paired t-test</button>
+            <button class="chip" type="button" data-goto="methods">Wilcoxon signed-rank</button>
+            <button class="chip" type="button" data-goto="methods">Hotelling's T²</button>
+            <button class="chip" type="button" data-goto="methods">Ordinal mixed-effects model</button>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="aside">
+            <h4>Who read the stories</h4>
+            <p style="margin:0 0 8px">We split readers by self-rated AI literacy and by literature background to see whether either changed the ratings. We determined those in the higher literature background if they described reading currently and actively. Those that had vague answers or described themselves as not well versed were put in the lower literature background.</p>
+            <button class="linkbtn" type="button" data-goto="readers">See the readers →</button>
+          </div>
+          <div class="aside">
+            <h4>Results</h4>
+            <button class="linkbtn" type="button" data-goto="results">See every comparison →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="sp-4" aria-labelledby="st-4" hidden="">
+      <h3>Conclusions and caveats</h3>
+      <div class="prose">
+        <p>There were some challenges we faced like possibly rushed responses, how reliable paid Prolific participants are, and the fixed story order. We noted these issues when making our conclusion.</p>
+        <div class="chipset">
+          <button class="chip" type="button" data-goto="challenges">Current challenges</button>
+          <button class="chip" type="button" data-goto="conclusions">Conclusions &amp; caveats</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= READERS ================= -->
+<section id="readers">
+  <div class="wrap">
+    <p class="eyebrow">Demographics · n = 55</p>
+    <h2>Who took the survey</h2>
+    <div class="prose"><p class="lead">Most of our readers were young and highly educated, and they used AI often. Click through the questions below.</p></div>
+    <div class="fig">
+      <div class="ctrl-row">
+        <div class="seg" role="tablist" aria-label="Demographic question" id="demo-tabs"></div>
+      </div>
+      <div class="bars" id="demo-bars"></div>
+      <p class="takeaway" id="demo-take"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= METHODS ================= -->
+<section id="methods">
+  <div class="wrap">
+    <p class="eyebrow">Statistical tests</p>
+    <h2>The tests we used</h2>
+    <div class="prose"><p class="lead">No single test is a perfect fit for Likert ratings, so we ran four and checked whether they agreed. When comparing reader groups, we also ran a linear model as a second check on the ordinal model. Open each one to see what it does and whether its conditions hold for our data.</p></div>
+    <div class="acc" id="methods-acc"></div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results">
+  <div class="wrap">
+    <p class="eyebrow">Statistical analysis · all 55 readers</p>
+    <h2>An AI story was rated highest</h2>
+    <div class="prose"><p class="lead">Story 4, written by AI, had the highest overall average and was the most popular. Story 1, "The Story of an Hour" by Kate Chopin, was just behind it, and it scored slightly higher on characters. The other AI story and Hemingway's "Hills Like White Elephants" were tied near the bottom.</p></div>
+
+    <div class="fig" id="fig-ratings">
+      <div class="fig-head">
+        <div>
+          <h3>Average rating by category</h3>
+          <p>Mean rating out of 5 (n = 55), with lines showing 95% within-reader confidence intervals. Overall is the average of all six statements. The axis starts at 2.4. Every reader rated every story, and some people just rate everything higher than others. So before working out the intervals, we took out each reader's overall level (the Cousineau–Morey method). That way the stories are compared the same way the paired tests below compare them. Click a story to highlight it.</p>
+        </div>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" id="rv-chart" aria-pressed="true">Chart</button>
+          <button type="button" id="rv-table" aria-pressed="false">Table</button>
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <div class="chipset" id="story-chips" role="group" aria-label="Highlight a story"></div>
+      </div>
+      <div id="ratings-chart"></div>
+      <div id="ratings-table" class="scrollx" hidden=""></div>
+    </div>
+
+    <div class="cols" style="margin-top:0">
+      <div class="fig">
+        <div class="fig-head"><div><h3>Which story is your favorite?</h3><p>55 responses, from the post-survey.</p></div></div>
+        <div class="bars" id="fav-bars"></div>
+        <div class="legend" style="margin-top:14px">
+          <span class="k"><svg class="mk human" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="8" r="7"></circle></svg>Human-written</span>
+          <span class="k"><svg class="mk ai" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 0.5 L15.5 8 L8 15.5 L0.5 8Z"></path></svg>AI-generated</span>
+        </div>
+      </div>
+      <div class="fig">
+        <div class="fig-head"><div><h3>AI vs human, by type</h3><p>Average of each pair's overall ratings, rounded.</p></div></div>
+        <div class="tiles" style="grid-template-columns:1fr 1fr;margin-top:0">
+          <div class="tile"><div class="l"><svg class="mk ai" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M8 0.5 L15.5 8 L8 15.5 L0.5 8Z"></path></svg>AI stories</div><div class="v">3.61</div><div class="s">Stories 2 and 4</div></div>
+          <div class="tile"><div class="l"><svg class="mk human" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><circle cx="8" cy="8" r="7"></circle></svg>Human stories</div><div class="v">3.52</div><div class="s">Stories 1 and 3</div></div>
+        </div>
+        <p class="small" style="margin:14px 0 0">The AI stories were about <b>0.10 points</b> ahead. We also compared each reader's AI average with their human average. 31 readers favored the AI stories, 20 favored the human ones and 4 rated them equally. The average gap isn't significant, though (paired t-test p = .36). The gap was about the same for readers with a lower literature background (0.12) and a higher one (0.07), p = .85. The two stories of each type got very different ratings, so the story-by-story comparisons below are more useful.</p>
+      </div>
+    </div>
+
+    <div class="fig" id="explorer">
+      <div class="fig-head">
+        <div>
+          <h3>Which story was rated higher, and is it significant?</h3>
+          <p>Each cell shows the higher-rated story and its paired t-test p-value (note: some reader groups have fewer than 30 people, so the t-test's normality check is less safe there), Holm-corrected across the six pairs. Pick a group of readers, then a pair to see the details, including all four tests for that group. Click a single statement to see the three tests for just that statement (Hotelling's T² is left out there, since it covers all six at once).</p>
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <span class="lbl">Readers</span>
+        <div class="seg" role="group" aria-label="Reader group" id="grp-seg"></div>
+      </div>
+      <div class="scrollx"><div class="hm" id="hm"></div></div>
+      <div class="hm-legend">
+        <span><span class="sw" style="background:var(--human)"></span><span class="sw" style="background:var(--ai);margin-left:-4px"></span>Significant (p &lt; .05)</span>
+        <span><span class="sw" style="background:var(--human-soft)"></span><span class="sw" style="background:var(--ai-soft);margin-left:-4px"></span>Borderline (.05–.10)</span>
+        <span><span class="sw" style="background:var(--surface-2)"></span>Not significant</span>
+        <span>Blue: the human story was rated higher · Orange: the AI story was rated higher</span>
+      </div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </div>
+
+    <h3 class="sub-h">Main results</h3>
+    <div class="prose">
+      <ul class="bullets">
+        <li><b>Story 4 (AI)</b> was rated significantly higher overall than <b>Story 3 ("Hills Like White Elephants" by Ernest Hemingway)</b> and <b>Story 2 (AI)</b>.</li>
+        <li><b>Story 1 ("The Story of an Hour" by Kate Chopin)</b> was also rated significantly higher overall than Story 3 and Story 2.</li>
+        <li>More readers preferred Story 4 over Story 1 (28 to 20, with 7 tied), but their overall scores weren't significantly different in the t-test, Wilcoxon test or ordinal model. Only Hotelling's T², which looks at all the categories together rather than the overall score, did find a difference (p = .021). That's mostly down to language, where Story 4 was rated clearly higher. The two stories were close everywhere else.</li>
+        <li>Story 2 (AI) and Story 3 (human) were essentially tied on overall rating (0.06 points apart).</li>
+        <li>Story 4 stood out most on <b>language</b>. It was rated significantly higher there than all three other stories. Against Story 1, language was the only category with a significant difference.</li>
+        <li>Readers said they <b>understood</b> Stories 4 and 1 best (4.20 and 4.00 out of 5). Both were rated significantly higher on understanding than Stories 2 and 3 in the paired t-test and Wilcoxon test, the same top-two, bottom-two split as the overall scores. The ordinal model agrees on three of those four gaps, but not Story 1 vs Story 2 (p = .185).</li>
+      </ul>
+      <p style="margin-top:16px">Overall, readers didn't rate the AI stories lower than the human ones as a group. One AI story was rated higher than both human classics, and 22 of 55 readers picked it as their favorite. But neither type, AI or human, consistently beat the other across categories.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GROUPS ================= -->
+<section id="groups">
+  <div class="wrap">
+    <p class="eyebrow">Stratified results</p>
+    <h2>Did experience change the verdict?</h2>
+    <div class="prose"><p class="lead">We split readers two ways: by self-rated AI literacy and by literature background. Story 4 came out on top in every group.</p></div>
+    <div class="fig">
+      <div class="fig-head">
+        <div>
+          <h3 id="sg-title">Both groups rated Story 4 highest</h3>
+          <p>Average rating out of 5 across all six statements; the number in each marker is the story. Hover over a marker to see its 95% within-reader confidence interval.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Split readers by" id="sg-seg">
+          <button type="button" id="sg-ai" aria-pressed="true" data-k="ai">AI literacy</button>
+          <button type="button" id="sg-lit" aria-pressed="false" data-k="lit">Literature background</button>
+        </div>
+      </div>
+      <div class="legend" style="margin-bottom:10px">
+        <span class="k"><svg class="mk human" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="8" cy="8" r="7"></circle></svg>Human-written (Stories 1, 3)</span>
+        <span class="k"><svg class="mk ai" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 0.5 L15.5 8 L8 15.5 L0.5 8Z"></path></svg>AI-generated (Stories 2, 4)</span>
+      </div>
+      <div class="sg" id="sg"></div>
+      <div class="gtest" id="sg-test"></div>
+      <div class="prose" id="sg-text" style="margin-top:18px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUOTES ================= -->
+<section id="quotes">
+  <div class="wrap">
+    <p class="eyebrow">In their own words</p>
+    <h2>Quotes from those who picked the AI stories</h2>
+    <div class="prose"><p class="lead">Nobody was told that any of the stories were AI. Some of the readers most confident about AI, or most experienced with literature, still liked an AI story best. Quotes are from the survey:</p></div>
+    <div class="qgrid">
+      <figure class="qcard">
+        <p class="qwho">Rated their own AI literacy as high</p>
+        <blockquote>“Pretty well, I can tell most of the time.”</blockquote>
+        <p class="ctx">Their answer to “How do you perceive your AI literacy to be?” Their favorite story: <b>Story 4, written by AI</b>. What stood out to them in it: “I liked that you could tell the operator was nervous.”</p>
+      </figure>
+      <figure class="qcard">
+        <p class="qwho">High school English teacher</p>
+        <blockquote>“…I avoid it in my own work and classroom, though I try to detect it in students' work.”</blockquote>
+        <p class="ctx">On their AI literacy. They picked <b>Story 4 (AI)</b> as their favorite and rated it 4.5 out of 5. Story 1, the Kate Chopin classic, got 2.83 and this note: “way too much passive voice, which took me out of the telling.”</p>
+      </figure>
+      <figure class="qcard">
+        <p class="qwho">English major, “very well versed” in literature</p>
+        <blockquote>“The characterization of grief / mourning of the old woman in story four.”</blockquote>
+        <p class="ctx">What stood out most to them. They gave <b>Story 4 (AI)</b> a perfect 5 out of 5, their highest rating for any story, and named it their favorite.</p>
+      </figure>
+      <figure class="qcard">
+        <p class="qwho">Literature graduate who reads for work</p>
+        <blockquote>“Mourning, grief, gothic and claustrophobic atmosphere of the fourth story.”</blockquote>
+        <p class="ctx"><b>Story 4 (AI)</b> got 4.5 and was their favourite.</p>
+      </figure>
+      <figure class="qcard wide">
+        <p class="qwho">Works as an AI model evaluator</p>
+        <blockquote>“I think I know a lot about AI, as I'm a daily user of the AI models… I work as an LLM model evaluator for QA, so I have a good knowledge of how to use AI properly.”</blockquote>
+        <p class="ctx">On <b>Story 4 (AI)</b>: “That scene where the lift operator broke the rules to take her up to the snowy roof kept me hooked.” They rated it 4.33 out of 5, exactly the same as the Kate Chopin classic they picked as their favorite.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHALLENGES ================= -->
+<section id="challenges">
+  <div class="wrap">
+    
+    <h2>Challenges</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Rushed or careless responses</h3>
+        <p>Our biggest worry is that rushed or careless responses could be driving the results. We looked for warning signs, like odd rating patterns or very short completion times, which we could check after the fact. Because of this, we removed two Prolific responses that had near-identical ratings.</p>
+        <p><b>Checked:</b> when we reran the analysis without the most doubtful responses, the conclusions didn't change. Story 4 still beat Story 2 and Story 3 in every test. We also ran all four tests within each reader group, and they mostly agree with the paired t-tests (see Reader groups).</p>
+      </article>
+      <article class="card">
+        <h3>Trusting paid participants</h3>
+        <p>With Prolific, it's hard to be sure paid participants took the survey seriously. Some may have used AI to help them, so we checked their responses and removed those that were suspicious. Prolific has tools to detect and block AI-generated or automated responses, but they aren't guaranteed to catch everyone who uses AI. In the end we removed two Prolific responses that we judged to be AI-generated or low effort.</p>
+        <p>Participants were paid a flat rate, so they had little reason to spend extra time, especially on the written questions. Their written responses about what stood out seemed slightly shorter and less thoughtful than other readers'.</p>
+        <p><b>Checked:</b> the 18 Prolific readers rated every story a little higher than the 37 others (Story 4: 4.18 vs 3.71). The gap between the groups wasn't significant, though (p = .077). Both groups put Story 4 first and Story 1 second, and they didn't rank the stories differently (p = .60). So the paid responses weren't what drove the main result.</p>
+      </article>
+      <article class="card">
+        <h3>Story order</h3>
+        <p>Everyone read the stories in the same order, so Story 4 was the last one readers saw before picking a favorite. It might have been easier to remember. Its ratings were also the highest, though, and readers gave those right after reading it, so memory probably isn't the whole explanation. Still, we can't rule out an order effect. If we ran the study again, we'd send out versions of the Google Form with the stories in different orders.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONCLUSIONS ================= -->
+<section id="conclusions">
+  <div class="wrap">
+    <p class="eyebrow">Current conclusions</p>
+    <h2>What we can say</h2>
+    <div class="conc">
+      <article>
+        <h3>Story 4 (AI) was the readers' top story</h3>
+        <div><p>It had the highest average rating and was the most common favorite, chosen by 22 of 55 readers. It scored significantly higher overall than Story 3 ("Hills Like White Elephants") and Story 2 (AI). It also scored higher than Story 1 ("The Story of an Hour"), but not significantly.</p></div>
+      </article>
+      <article>
+        <h3>Literary experience didn't favor the classics</h3>
+        <div>
+          <p>We expected readers with more literary experience to favor the human stories. Instead, Story 4 had the highest average in both the lower and the higher background groups, and the two groups did not differ significantly in how they rated the four stories (p = .456).</p>
+          <p>Readers with a higher background rated Story 3 noticeably higher than the lower group did (3.51 vs 3.11), and rated Stories 1 and 4 about the same. They also rated the four stories closer together: none of their overall comparisons were significant in any of the four tests, and the only place Story 4 clearly stood out for them was language. Readers with a lower background showed the same top-two, bottom-two split as the full sample.</p>
+          <p>We split readers into two groups of similar size (29 and 26) based on how they described their own reading, but each group is still small, so we can't conclude much with confidence.</p>
+        </div>
+      </article>
+      <article>
+        <h3>The two AI stories were very different</h3>
+        <div><p>Story 4 ranked first, but Story 2 scored almost the same as Story 3, the lowest-rated human story. So AI stories don't automatically beat human ones. With enough revision, though, an AI story can be rated higher than a published classic.</p></div>
+      </article>
+      <article>
+        <h3>Limits of the study</h3>
+        <div>
+          <p>We only used two stories of each type, so we can't say much about whether the pattern holds for other stories or other readers. The sample wasn't random, so the results can't be generalized to the wider population.</p>
+          <p>Our guess is that the main result would hold more widely, since our sample uses AI more and is more highly educated than the general population, but we can't test that with this sample. On the other hand, people who haven't been exposed to AI writing might not be as impressed by it, so they might rate the human stories higher.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Short stories: AI or human?</b> by Jackson, Khalid &amp; Xitiz.</div>
+    <div>All numbers come from the 55 survey responses. Pairwise p-values are Holm-corrected, and we count p &lt; .05 as significant.</div>
+  </div>
+</footer>
+
+<div id="tip" role="tooltip"></div>
+
+<script type="application/json" id="report-data">
+{
+ "S": {
+  "1": {
+   "type": "human",
+   "fav": 18,
+   "overall": 3.73,
+   "src": "“The Story of an Hour” by Kate Chopin (1894).",
+   "url": "https://drive.google.com/file/d/1Dlhg_w8tWnkSAMXlz8LRGidsf411QCTw/view?usp=drive_link"
+  },
+  "2": {
+   "type": "ai",
+   "fav": 5,
+   "overall": 3.36,
+   "src": "“Milk Teeth”, written by Claude in the style of Mary Wilkins Freeman.",
+   "url": "https://drive.google.com/file/d/1-Tv-Ufcq6Kp-dnjE2oGAeZ8lcZum5M2r/view?usp=drive_link"
+  },
+  "3": {
+   "type": "human",
+   "fav": 10,
+   "overall": 3.3,
+   "src": "“Hills Like White Elephants” by Ernest Hemingway (1927).",
+   "url": "https://drive.google.com/file/d/1ByYW6_K_B89VVpm1bpqBB8wVzwZOvLb5/view?usp=drive_link"
+  },
+  "4": {
+   "type": "ai",
+   "fav": 22,
+   "overall": 3.86,
+   "src": "“The Lift”, written by Claude in the style of Katherine Mansfield.",
+   "url": "https://drive.google.com/file/d/12HJEPFPfFF_1VAHZXCMojX_zhqTDK3Fq/view?usp=drive_link"
+  }
+ },
+ "N": 55,
+ "CATS": [
+  "Overall",
+  "Understanding",
+  "Tension",
+  "Characters",
+  "Connection",
+  "Language",
+  "Ending"
+ ],
+ "CAT_S": [
+  "All",
+  "Und",
+  "Ten",
+  "Char",
+  "Conn",
+  "Lang",
+  "End"
+ ],
+ "RATINGS": {
+  "Overall": [
+   3.73,
+   3.36,
+   3.3,
+   3.86
+  ],
+  "Understanding": [
+   4.0,
+   3.65,
+   3.47,
+   4.2
+  ],
+  "Tension": [
+   3.87,
+   3.35,
+   3.6,
+   3.91
+  ],
+  "Characters": [
+   4.04,
+   3.56,
+   3.25,
+   3.98
+  ],
+  "Connection": [
+   3.38,
+   2.96,
+   3.07,
+   3.47
+  ],
+  "Language": [
+   3.51,
+   3.38,
+   3.49,
+   4.04
+  ],
+  "Ending": [
+   3.58,
+   3.24,
+   2.91,
+   3.58
+  ]
+ },
+ "PAIRS": [
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "TABLE2": [
+  {
+   "d": "0.51",
+   "pref": [
+    35,
+    15,
+    5
+   ],
+   "p": [
+    ".002",
+    ".003",
+    ".021",
+    ".001"
+   ],
+   "ci": [
+    0.24,
+    0.77
+   ]
+  },
+  {
+   "d": "0.56",
+   "pref": [
+    37,
+    13,
+    5
+   ],
+   "p": [
+    ".003",
+    ".002",
+    ".006",
+    "\u003c.001"
+   ],
+   "ci": [
+    0.25,
+    0.88
+   ]
+  },
+  {
+   "d": "0.37",
+   "pref": [
+    32,
+    16,
+    7
+   ],
+   "p": [
+    ".013",
+    ".012",
+    ".021",
+    ".024"
+   ],
+   "ci": [
+    0.13,
+    0.62
+   ]
+  },
+  {
+   "d": "0.43",
+   "pref": [
+    32,
+    20,
+    3
+   ],
+   "p": [
+    ".015",
+    ".030",
+    "\u003c.001",
+    ".006"
+   ],
+   "ci": [
+    0.14,
+    0.72
+   ]
+  },
+  {
+   "d": "0.13",
+   "pref": [
+    28,
+    20,
+    7
+   ],
+   "p": [
+    ".593",
+    ".782",
+    ".021",
+    ".584"
+   ],
+   "ci": [
+    -0.12,
+    0.39
+   ]
+  },
+  {
+   "d": "0.06",
+   "pref": [
+    24,
+    21,
+    10
+   ],
+   "p": [
+    ".729",
+    ".782",
+    ".013",
+    ".612"
+   ],
+   "ci": [
+    -0.27,
+    0.39
+   ]
+  }
+ ],
+ "TESTS": [
+  "Paired t-test",
+  "Wilcoxon signed-rank",
+  "Hotelling's T²",
+  "Ordinal model"
+ ],
+ "GROUPS": {
+  "all": {
+   "label": "All readers",
+   "short": "All",
+   "n": 55,
+   "rows": [
+    [
+     "4 .002",
+     "4 .007",
+     "4 .019",
+     "4 .021",
+     "4 .013",
+     "4 \u003c.001",
+     "4 .273"
+    ],
+    [
+     "4 .003",
+     "4 \u003c.001",
+     "4 .434",
+     "4 \u003c.001",
+     "4 .139",
+     "4 .033",
+     "4 .006"
+    ],
+    [
+     "1 .013",
+     "1 .036",
+     "1 .006",
+     "1 .021",
+     "1 .038",
+     "1 1.000",
+     "1 .273"
+    ],
+    [
+     "1 .015",
+     "1 .016",
+     "1 .434",
+     "1 \u003c.001",
+     "1 .471",
+     "1 1.000",
+     "1 .008"
+    ],
+    [
+     "4 .593",
+     "4 .376",
+     "4 .857",
+     "1 .729",
+     "4 1.000",
+     "4 .017",
+     "0 1.000"
+    ],
+    [
+     "2 .729",
+     "2 .376",
+     "3 .434",
+     "2 .214",
+     "3 1.000",
+     "3 1.000",
+     "2 .273"
+    ]
+   ]
+  },
+  "aihigh": {
+   "label": "High AI literacy",
+   "short": "AI lit. high",
+   "n": 24,
+   "test": "ai",
+   "rows": [
+    [
+     "4 .190",
+     "4 .441",
+     "4 .384",
+     "4 .441",
+     "4 .295",
+     "4 .571",
+     "4 .615"
+    ],
+    [
+     "4 .190",
+     "4 .191",
+     "3 1.000",
+     "4 .441",
+     "4 .646",
+     "4 1.000",
+     "4 .205"
+    ],
+    [
+     "1 .190",
+     "1 .511",
+     "1 .015",
+     "1 .441",
+     "1 .922",
+     "1 1.000",
+     "1 .477"
+    ],
+    [
+     "1 .190",
+     "1 .154",
+     "1 1.000",
+     "1 .284",
+     "1 1.000",
+     "3 1.000",
+     "1 .205"
+    ],
+    [
+     "4 1.000",
+     "4 .788",
+     "1 1.000",
+     "1 1.000",
+     "4 1.000",
+     "4 .831",
+     "0 1.000"
+    ],
+    [
+     "3 1.000",
+     "2 .655",
+     "3 .183",
+     "3 1.000",
+     "3 1.000",
+     "3 1.000",
+     "2 1.000"
+    ]
+   ],
+   "t2": [
+    {
+     "d": "0.38",
+     "pref": [
+      15,
+      7,
+      2
+     ],
+     "p": [
+      ".190",
+      ".224",
+      ".985",
+      ".041"
+     ],
+     "ci": [
+      0.02,
+      0.74
+     ]
+    },
+    {
+     "d": "0.29",
+     "pref": [
+      16,
+      5,
+      3
+     ],
+     "p": [
+      ".190",
+      ".152",
+      ".650",
+      ".115"
+     ],
+     "ci": [
+      0.02,
+      0.56
+     ]
+    },
+    {
+     "d": "0.35",
+     "pref": [
+      13,
+      8,
+      3
+     ],
+     "p": [
+      ".190",
+      ".224",
+      ".176",
+      ".115"
+     ],
+     "ci": [
+      0.03,
+      0.66
+     ]
+    },
+    {
+     "d": "0.26",
+     "pref": [
+      12,
+      10,
+      2
+     ],
+     "p": [
+      ".190",
+      ".368",
+      ".292",
+      ".223"
+     ],
+     "ci": [
+      0.0,
+      0.51
+     ]
+    },
+    {
+     "d": "0.03",
+     "pref": [
+      12,
+      7,
+      5
+     ],
+     "p": [
+      "1.000",
+      "1.000",
+      ".985",
+      "1.000"
+     ],
+     "ci": [
+      -0.26,
+      0.33
+     ]
+    },
+    {
+     "d": "-0.09",
+     "pref": [
+      10,
+      7,
+      7
+     ],
+     "p": [
+      "1.000",
+      "1.000",
+      ".820",
+      "1.000"
+     ],
+     "ci": [
+      -0.43,
+      0.24
+     ]
+    }
+   ],
+   "means": {
+    "Overall": [
+     3.79,
+     3.44,
+     3.53,
+     3.83
+    ],
+    "Understanding": [
+     4.12,
+     3.92,
+     3.75,
+     4.17
+    ],
+    "Tension": [
+     4.08,
+     3.42,
+     3.92,
+     3.83
+    ],
+    "Characters": [
+     3.92,
+     3.46,
+     3.5,
+     3.83
+    ],
+    "Connection": [
+     3.29,
+     3.0,
+     3.21,
+     3.5
+    ],
+    "Language": [
+     3.71,
+     3.62,
+     3.75,
+     4.0
+    ],
+    "Ending": [
+     3.62,
+     3.25,
+     3.08,
+     3.62
+    ]
+   }
+  },
+  "ailow": {
+   "label": "Low/medium AI literacy",
+   "short": "AI lit. low/med",
+   "n": 31,
+   "test": "ai",
+   "rows": [
+    [
+     "4 .024",
+     "4 .026",
+     "4 .120",
+     "4 .097",
+     "4 .105",
+     "4 .001",
+     "4 .660"
+    ],
+    [
+     "4 .024",
+     "4 .007",
+     "4 .299",
+     "4 .003",
+     "4 .452",
+     "4 .051",
+     "4 .070"
+    ],
+    [
+     "1 .120",
+     "1 .130",
+     "1 .299",
+     "1 .100",
+     "1 .080",
+     "1 1.000",
+     "1 .660"
+    ],
+    [
+     "1 .104",
+     "1 .130",
+     "1 .570",
+     "1 .002",
+     "1 .452",
+     "1 1.000",
+     "1 .085"
+    ],
+    [
+     "4 .591",
+     "4 .372",
+     "4 .760",
+     "1 .889",
+     "0 1.000",
+     "4 .051",
+     "0 1.000"
+    ],
+    [
+     "2 .591",
+     "2 .522",
+     "3 .831",
+     "2 .100",
+     "3 1.000",
+     "3 1.000",
+     "2 .660"
+    ]
+   ],
+   "t2": [
+    {
+     "d": "0.60",
+     "pref": [
+      20,
+      8,
+      3
+     ],
+     "p": [
+      ".024",
+      ".025",
+      ".056",
+      ".025"
+     ],
+     "ci": [
+      0.21,
+      1.0
+     ]
+    },
+    {
+     "d": "0.77",
+     "pref": [
+      21,
+      8,
+      2
+     ],
+     "p": [
+      ".024",
+      ".021",
+      ".046",
+      ".002"
+     ],
+     "ci": [
+      0.26,
+      1.29
+     ]
+    },
+    {
+     "d": "0.39",
+     "pref": [
+      19,
+      8,
+      4
+     ],
+     "p": [
+      ".120",
+      ".150",
+      ".081",
+      ".176"
+     ],
+     "ci": [
+      0.02,
+      0.77
+     ]
+    },
+    {
+     "d": "0.56",
+     "pref": [
+      20,
+      10,
+      1
+     ],
+     "p": [
+      ".104",
+      ".150",
+      ".028",
+      ".032"
+     ],
+     "ci": [
+      0.07,
+      1.06
+     ]
+    },
+    {
+     "d": "0.21",
+     "pref": [
+      16,
+      13,
+      2
+     ],
+     "p": [
+      ".591",
+      ".834",
+      ".043",
+      ".713"
+     ],
+     "ci": [
+      -0.19,
+      0.61
+     ]
+    },
+    {
+     "d": "0.17",
+     "pref": [
+      14,
+      14,
+      3
+     ],
+     "p": [
+      ".591",
+      ".834",
+      ".043",
+      ".713"
+     ],
+     "ci": [
+      -0.37,
+      0.72
+     ]
+    }
+   ],
+   "means": {
+    "Overall": [
+     3.68,
+     3.29,
+     3.12,
+     3.89
+    ],
+    "Understanding": [
+     3.9,
+     3.45,
+     3.26,
+     4.23
+    ],
+    "Tension": [
+     3.71,
+     3.29,
+     3.35,
+     3.97
+    ],
+    "Characters": [
+     4.13,
+     3.65,
+     3.06,
+     4.1
+    ],
+    "Connection": [
+     3.45,
+     2.94,
+     2.97,
+     3.45
+    ],
+    "Language": [
+     3.35,
+     3.19,
+     3.29,
+     4.06
+    ],
+    "Ending": [
+     3.55,
+     3.23,
+     2.77,
+     3.55
+    ]
+   }
+  },
+  "litlow": {
+   "label": "Lower literature background",
+   "short": "Lit. lower",
+   "n": 29,
+   "test": "lit",
+   "rows": [
+    [
+     "4 .013",
+     "4 .002",
+     "4 .363",
+     "4 .120",
+     "4 .230",
+     "4 .022",
+     "4 .067"
+    ],
+    [
+     "4 .006",
+     "4 .002",
+     "4 1.000",
+     "4 .002",
+     "4 .224",
+     "4 .028",
+     "4 .005"
+    ],
+    [
+     "1 .045",
+     "1 .096",
+     "1 .092",
+     "1 .169",
+     "1 .224",
+     "1 .534",
+     "1 .151"
+    ],
+    [
+     "1 .015",
+     "1 .143",
+     "1 .314",
+     "1 .006",
+     "1 .135",
+     "1 .359",
+     "1 .048"
+    ],
+    [
+     "4 .914",
+     "4 .188",
+     "1 1.000",
+     "4 .869",
+     "1 .866",
+     "4 .534",
+     "4 .897"
+    ],
+    [
+     "2 .914",
+     "2 .703",
+     "3 1.000",
+     "2 .169",
+     "2 .866",
+     "2 .620",
+     "2 .477"
+    ]
+   ],
+   "t2": [
+    {
+     "d": "0.56",
+     "pref": [
+      18,
+      8,
+      3
+     ],
+     "p": [
+      ".013",
+      ".020",
+      ".273",
+      ".009"
+     ],
+     "ci": [
+      0.21,
+      0.9
+     ]
+    },
+    {
+     "d": "0.72",
+     "pref": [
+      21,
+      5,
+      3
+     ],
+     "p": [
+      ".006",
+      ".005",
+      ".023",
+      "\u003c.001"
+     ],
+     "ci": [
+      0.32,
+      1.12
+     ]
+    },
+    {
+     "d": "0.49",
+     "pref": [
+      19,
+      7,
+      3
+     ],
+     "p": [
+      ".045",
+      ".037",
+      ".581",
+      ".031"
+     ],
+     "ci": [
+      0.1,
+      0.88
+     ]
+    },
+    {
+     "d": "0.65",
+     "pref": [
+      21,
+      7,
+      1
+     ],
+     "p": [
+      ".015",
+      ".020",
+      ".273",
+      ".003"
+     ],
+     "ci": [
+      0.23,
+      1.07
+     ]
+    },
+    {
+     "d": "0.07",
+     "pref": [
+      12,
+      12,
+      5
+     ],
+     "p": [
+      ".914",
+      ".989",
+      ".581",
+      ".762"
+     ],
+     "ci": [
+      -0.32,
+      0.46
+     ]
+    },
+    {
+     "d": "0.16",
+     "pref": [
+      15,
+      8,
+      6
+     ],
+     "p": [
+      ".914",
+      ".738",
+      ".581",
+      ".762"
+     ],
+     "ci": [
+      -0.28,
+      0.6
+     ]
+    }
+   ],
+   "means": {
+    "Overall": [
+     3.76,
+     3.27,
+     3.11,
+     3.83
+    ],
+    "Understanding": [
+     3.83,
+     3.34,
+     3.24,
+     4.21
+    ],
+    "Tension": [
+     3.97,
+     3.34,
+     3.55,
+     3.79
+    ],
+    "Characters": [
+     3.97,
+     3.55,
+     3.14,
+     4.0
+    ],
+    "Connection": [
+     3.55,
+     3.03,
+     2.86,
+     3.38
+    ],
+    "Language": [
+     3.72,
+     3.38,
+     3.24,
+     4.03
+    ],
+    "Ending": [
+     3.52,
+     2.97,
+     2.62,
+     3.55
+    ]
+   }
+  },
+  "lithigh": {
+   "label": "Higher literature background",
+   "short": "Lit. higher",
+   "n": 26,
+   "test": "lit",
+   "rows": [
+    [
+     "4 .265",
+     "4 1.000",
+     "4 .114",
+     "4 .259",
+     "4 .078",
+     "4 .042",
+     "4 1.000"
+    ],
+    [
+     "4 .551",
+     "4 .381",
+     "4 .929",
+     "4 .250",
+     "4 .674",
+     "4 .745",
+     "4 1.000"
+    ],
+    [
+     "1 .551",
+     "1 1.000",
+     "1 .123",
+     "1 .250",
+     "1 .364",
+     "2 .745",
+     "1 1.000"
+    ],
+    [
+     "1 .735",
+     "1 .185",
+     "1 .933",
+     "1 .081",
+     "3 .713",
+     "3 .500",
+     "1 .466"
+    ],
+    [
+     "4 .699",
+     "0 1.000",
+     "4 .933",
+     "1 1.000",
+     "4 .364",
+     "4 .020",
+     "1 1.000"
+    ],
+    [
+     "3 .826",
+     "2 1.000",
+     "3 .933",
+     "2 1.000",
+     "3 .511",
+     "3 .631",
+     "2 1.000"
+    ]
+   ],
+   "t2": [
+    {
+     "d": "0.45",
+     "pref": [
+      17,
+      7,
+      2
+     ],
+     "p": [
+      ".265",
+      ".183",
+      ".142",
+      ".157"
+     ],
+     "ci": [
+      0.01,
+      0.88
+     ]
+    },
+    {
+     "d": "0.39",
+     "pref": [
+      16,
+      8,
+      2
+     ],
+     "p": [
+      ".551",
+      ".628",
+      ".375",
+      ".183"
+     ],
+     "ci": [
+      -0.11,
+      0.9
+     ]
+    },
+    {
+     "d": "0.24",
+     "pref": [
+      13,
+      9,
+      4
+     ],
+     "p": [
+      ".551",
+      ".628",
+      ".260",
+      ".958"
+     ],
+     "ci": [
+      -0.06,
+      0.55
+     ]
+    },
+    {
+     "d": "0.19",
+     "pref": [
+      11,
+      13,
+      2
+     ],
+     "p": [
+      ".735",
+      "1.000",
+      ".101",
+      ".958"
+     ],
+     "ci": [
+      -0.23,
+      0.6
+     ]
+    },
+    {
+     "d": "0.21",
+     "pref": [
+      16,
+      8,
+      2
+     ],
+     "p": [
+      ".699",
+      ".628",
+      ".260",
+      ".958"
+     ],
+     "ci": [
+      -0.14,
+      0.55
+     ]
+    },
+    {
+     "d": "-0.06",
+     "pref": [
+      9,
+      13,
+      4
+     ],
+     "p": [
+      ".826",
+      "1.000",
+      ".173",
+      ".958"
+     ],
+     "ci": [
+      -0.59,
+      0.48
+     ]
+    }
+   ],
+   "means": {
+    "Overall": [
+     3.7,
+     3.46,
+     3.51,
+     3.9
+    ],
+    "Understanding": [
+     4.19,
+     4.0,
+     3.73,
+     4.19
+    ],
+    "Tension": [
+     3.77,
+     3.35,
+     3.65,
+     4.04
+    ],
+    "Characters": [
+     4.12,
+     3.58,
+     3.38,
+     3.96
+    ],
+    "Connection": [
+     3.19,
+     2.88,
+     3.31,
+     3.58
+    ],
+    "Language": [
+     3.27,
+     3.38,
+     3.77,
+     4.04
+    ],
+    "Ending": [
+     3.65,
+     3.54,
+     3.23,
+     3.62
+    ]
+   }
+  }
+ },
+ "GTEST": {
+  "ai": {
+   "ord": ".416",
+   "lin": ".410",
+   "name": "AI literacy"
+  },
+  "lit": {
+   "ord": ".456",
+   "lin": ".421",
+   "name": "literature background"
+  }
+ },
+ "SUBG": {
+  "ai": {
+   "title": "AI literacy: both groups rated Story 4 highest",
+   "rows": [
+    {
+     "label": "All readers",
+     "n": 55,
+     "v": [
+      3.73,
+      3.36,
+      3.3,
+      3.86
+     ],
+     "exact": true,
+     "ci": [
+      [
+       3.56,
+       3.9
+      ],
+      [
+       3.16,
+       3.56
+      ],
+      [
+       3.06,
+       3.54
+      ],
+      [
+       3.67,
+       4.06
+      ]
+     ]
+    },
+    {
+     "label": "High",
+     "n": 24,
+     "v": [
+      3.79,
+      3.44,
+      3.53,
+      3.83
+     ],
+     "key": "aihigh",
+     "exact": true,
+     "ci": [
+      [
+       3.6,
+       3.98
+      ],
+      [
+       3.19,
+       3.7
+      ],
+      [
+       3.34,
+       3.73
+      ],
+      [
+       3.6,
+       4.05
+      ]
+     ]
+    },
+    {
+     "label": "Low/medium",
+     "n": 31,
+     "v": [
+      3.68,
+      3.29,
+      3.12,
+      3.89
+     ],
+     "key": "ailow",
+     "exact": true,
+     "ci": [
+      [
+       3.41,
+       3.96
+      ],
+      [
+       2.99,
+       3.59
+      ],
+      [
+       2.72,
+       3.52
+      ],
+      [
+       3.59,
+       4.19
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "Readers with high self-rated AI literacy rated Stories 2 and 3 higher than readers with low or medium AI literacy (3.44 vs 3.29, and 3.53 vs 3.12). Both groups rated Story 4 about the same, and the high group rated Story 1 only slightly higher.",
+    "Within the high AI literacy group there were almost no significant differences between stories, and the other three tests mostly agree: the only overall gap any of them found was Story 4 over Story 2 in the ordinal model (p = .041). That's more likely because this group rated Story 2 (AI) and Story 3 (human) higher, not because they could tell which stories were AI. Splitting the sample also makes each group smaller, which pushes p-values up.",
+    "In the low/medium group, Story 4 was rated significantly higher overall than Stories 2 and 3 in the paired t-test, and the Wilcoxon test and ordinal model agree. Hotelling's T² agrees for Story 4 vs Story 3 and is borderline for Story 4 vs Story 2 (p = .056). The ordinal model and Hotelling's T² also put Story 1 ahead of Story 3 (p = .032 and .028), which the t-test and Wilcoxon test don't. That ordinal result is also fragile: with the few 1 ratings merged into the 2s, it's no longer significant (p = .062). Hotelling's T² also flags Story 4 vs Story 1 and Story 2 vs Story 3 (both p = .043). Those pairs have similar overall scores, so the difference is in which statements each story did well on.",
+    "The most direct test compares the two groups' rating patterns, and it wasn't significant (ordinal model p = .416). We also looked at each reader's AI-minus-human gap. On average it was −0.03 for high AI literacy and 0.19 for low/medium, and that difference isn't significant either (p = .27)."
+   ]
+  },
+  "lit": {
+   "title": "Literature background: both groups rated Story 4 highest",
+   "rows": [
+    {
+     "label": "All readers",
+     "n": 55,
+     "v": [
+      3.73,
+      3.36,
+      3.3,
+      3.86
+     ],
+     "exact": true,
+     "ci": [
+      [
+       3.56,
+       3.9
+      ],
+      [
+       3.16,
+       3.56
+      ],
+      [
+       3.06,
+       3.54
+      ],
+      [
+       3.67,
+       4.06
+      ]
+     ]
+    },
+    {
+     "label": "Lower",
+     "n": 29,
+     "v": [
+      3.76,
+      3.27,
+      3.11,
+      3.83
+     ],
+     "key": "litlow",
+     "exact": true,
+     "ci": [
+      [
+       3.48,
+       4.04
+      ],
+      [
+       3,
+       3.54
+      ],
+      [
+       2.8,
+       3.42
+      ],
+      [
+       3.57,
+       4.08
+      ]
+     ]
+    },
+    {
+     "label": "Higher",
+     "n": 26,
+     "v": [
+      3.7,
+      3.46,
+      3.51,
+      3.9
+     ],
+     "key": "lithigh",
+     "exact": true,
+     "ci": [
+      [
+       3.51,
+       3.89
+      ],
+      [
+       3.15,
+       3.77
+      ],
+      [
+       3.13,
+       3.89
+      ],
+      [
+       3.6,
+       4.21
+      ]
+     ]
+    }
+   ],
+   "text": [
+    "We expected readers with more literary experience to rate the human stories higher. They didn't: both groups gave their highest average rating to Story 4, one of the AI stories.",
+    "The two groups didn't rate the four stories in a significantly different pattern (ordinal model p = .456), so the results don't support our original hypothesis.",
+    "The biggest gap was on Story 3, Hemingway's story. Readers with a higher literature background gave it 3.51 on average, compared with 3.11 for the lower group.",
+    "The split changed which group shows clear differences. In the lower group, Story 4 and Story 1 were each rated significantly higher overall than Story 2 and Story 3, the same top-two, bottom-two pattern as all readers. The Wilcoxon test and ordinal model back up all four of those gaps, while Hotelling's T² only backs up Story 4 vs Story 3. In the higher group, none of the overall differences were significant in any of the four tests. Their only significant paired t-test results were Story 4 beating Story 1 (p = .020) and Story 2 (p = .042) on language. The Wilcoxon test and ordinal model back up the first (p = .027 and .044) but not the second (p = .057 and .069).",
+    "So readers with less literary background separated Stories 1 and 4 farther from Stories 2 and 3, while more literary readers rated them closer together, except for Story 4's language. That still isn't the pattern we predicted: neither group favored the human stories.",
+    "How we split them: readers described their own background in a sentence. Anyone who reads regularly, enjoys reading, has literary training or called themselves well versed went in the higher group (26). Anyone who said they read little, called themselves average, or used to read a lot but no longer does went in the lower group (29)."
+   ]
+  }
+ },
+ "DEMO": [
+  {
+   "k": "age",
+   "label": "Age",
+   "rows": [
+    [
+     "17–19",
+     18
+    ],
+    [
+     "20–29",
+     15
+    ],
+    [
+     "30–39",
+     7
+    ],
+    [
+     "40–49",
+     3
+    ],
+    [
+     "50–59",
+     7
+    ],
+    [
+     "60+",
+     5
+    ]
+   ],
+   "take": "Most readers were under 30 (33 of 55, 60%)."
+  },
+  {
+   "k": "edu",
+   "label": "Education",
+   "rows": [
+    [
+     "High school",
+     1
+    ],
+    [
+     "Assoc. / diploma",
+     4
+    ],
+    [
+     "Bachelor's (current)",
+     21
+    ],
+    [
+     "Bachelor's (done)",
+     11
+    ],
+    [
+     "Master's",
+     10
+    ],
+    [
+     "PhD",
+     8
+    ]
+   ],
+   "take": "29 of 55 (53%) had finished a bachelor's degree or more. Another 21 were still working on one."
+  },
+  {
+   "k": "ailit",
+   "label": "AI literacy",
+   "rows": [
+    [
+     "Low",
+     12
+    ],
+    [
+     "Medium",
+     19
+    ],
+    [
+     "High",
+     24
+    ]
+   ],
+   "take": "For the analysis we split this into High (24) and Low/medium (31). "
+  },
+  {
+   "k": "llm",
+   "label": "LLM use",
+   "rows": [
+    [
+     "Once a week",
+     15
+    ],
+    [
+     "2–3 times/week",
+     11
+    ],
+    [
+     "4–5 times/week",
+     8
+    ],
+    [
+     "Every day",
+     21
+    ]
+   ],
+   "take": "Every reader picked at least once a week (the form didn't have a \"never\" option - something we would add if we were to redo this study). 21 of them used an LLM every day."
+  },
+  {
+   "k": "read",
+   "label": "Reading per week",
+   "rows": [
+    [
+     "Under 2 hours",
+     16
+    ],
+    [
+     "2–6 hours",
+     23
+    ],
+    [
+     "6–12 hours",
+     9
+    ],
+    [
+     "12+ hours",
+     7
+    ]
+   ],
+   "take": "Seven in ten read for less than 6 hours a week (39 of 55)."
+  },
+  {
+   "k": "lit",
+   "label": "Versed in literature",
+   "rows": [
+    [
+     "Lower",
+     29
+    ],
+    [
+     "Higher",
+     26
+    ]
+   ],
+   "take": "Readers described how well versed they are in literature in their own words. Those who described reading currently and actively went in the higher group (26). Those with vague answers, or who described themselves as not well versed, went in the lower group (29)."
+  }
+ ],
+ "METHODS": [
+  {
+   "name": "Paired t-test",
+   "what": "Is there a mean difference between two sets of ratings from the same readers?",
+   "body": "We used it for the overall score (the average of all six statements) and for each statement on its own, comparing two stories at a time.",
+   "checks": [
+    [
+     "mostly",
+     "People are independent",
+     "Mostly true, though a couple of responses came from family members."
+    ],
+    [
+     "mostly",
+     "The average difference is normal",
+     "Safe to assume with 30+ responses, which covers all 55 readers and the low/medium AI literacy group (31). The other reader groups have 24 to 29 people, so there we lean more on the Wilcoxon test and ordinal model, which don't need this."
+    ],
+    [
+     "partly",
+     "Ratings are equally spaced",
+     "Not exactly true, which is why we ran other tests too."
+    ]
+   ]
+  },
+  {
+   "name": "Wilcoxon signed-rank test",
+   "what": "Like the paired t-test, but it uses only the ranks of the differences.",
+   "body": "Since it uses ranks instead of the raw differences, it doesn't depend as much on the 1–5 ratings being equally spaced. For the overall comparison, each reader's difference is the gap between their overall scores for the two stories.",
+   "checks": [
+    [
+     "mostly",
+     "People are independent",
+     ""
+    ],
+    [
+     "holds",
+     "Differences can be ranked by size",
+     ""
+    ],
+    [
+     "holds",
+     "Differences are roughly symmetric",
+     ""
+    ],
+    [
+     "fails",
+     "Few ties",
+     "Not true here. Ratings are whole numbers, so lots of readers end up with exactly the same difference. Across all 55 readers, 3 to 10 per pair gave both stories the same overall score (a zero difference), and most of the other differences share their exact size with another reader's. On single statements, 11 to 29 readers per pair gave both stories the same rating."
+    ],
+    [
+     "holds",
+     "Results don't depend on how ties are handled",
+     "We used SciPy's wilcoxon function with its default zero_method (wilcox). Readers with a zero difference are left out before ranking. Nonzero differences of the same size each get the average of the ranks they share. The p-value comes from the normal approximation, with the variance adjusted for those shared ranks and a continuity correction. We reran every comparison two other ways: Pratt's method, which keeps the zeros in the ranking, and a sign-flip permutation test (20,000 random flips) on the same ranks. All 30 overall comparisons (all readers and each reader group) came out the same. Of the 180 single-statement comparisons, only one crossed .05: under Pratt's method, language for Story 4 vs Story 3 went from p = .039 to .055."
+    ]
+   ]
+  },
+  {
+   "name": "Hotelling's T² (permutation p)",
+   "what": "Tests whether two stories differ across all categories at once.",
+   "body": "It puts all the categories into one test of whether two stories differ. The p-value comes from a permutation test. Because it covers all six statements together, we only used it to compare whole stories, not single statements like tension or understanding.",
+   "checks": [
+    [
+     "mostly",
+     "People are independent",
+     "True for the most part."
+    ],
+    [
+     "holds",
+     "More people than categories",
+     ""
+    ],
+    [
+     "holds",
+     "With no real difference, each person's differences are equally likely to be positive or negative",
+     ""
+    ]
+   ]
+  },
+  {
+   "name": "Ordinal mixed-effects model",
+   "what": "Ordinal regression that treats ratings as ordered steps, not numbers.",
+   "body": "We fit it to all six statements together to compare stories on the overall score, and to each statement on its own. We also used it to test whether reader groups rated the stories differently.",
+   "checks": [
+    [
+     "holds",
+     "Ratings are ordered",
+     ""
+    ],
+    [
+     "mostly",
+     "Proportional odds",
+     "A story's effect should be about the same at every step of the scale (1 to 2, 2 to 3, and so on). To check, we refit each model letting every story have its own cut points between rating levels, so its effect could change from step to step, and compared the two fits with a likelihood-ratio test. For all readers, the simpler model was fine on the overall score (p = .18) and on every statement (p = .26 to .72). Within the reader groups, 26 of 28 checks were fine too. The two exceptions were connection in the low/medium AI literacy group (p = .025) and in the higher literature group (p = .007). Both went away once the rare 1s were merged with the 2s (p = .10 and .48), so they come from the thin bottom of the scale rather than a real change in the stories' effects. With 35 checks, one or two small p-values are also expected by chance."
+    ],
+    [
+     "holds",
+     "Each person's general rating tendency is roughly normal across people",
+     "Reasonable."
+    ],
+    [
+     "mostly",
+     "Enough responses at each rating",
+     "1s were rare: 69 of 1,320 ratings (5%). Story 4 got only three 1s in total, and on some statements a story got none. To see whether this mattered, we refit every ordinal model with 1s and 2s merged into one level. 208 of the 210 results kept the same conclusion, including every whole-sample result on the overall score. The two that changed were borderline: Story 1 vs Story 3 overall in the low/medium AI literacy group (p = .032 to .062), and Story 4 vs Story 2 on connection for all readers (p = .045 to .070)."
+    ]
+   ]
+  },
+  {
+   "name": "Linear mixed-effects model",
+   "what": "A second check on the ordinal model when comparing reader groups.",
+   "body": "We only used it for one question: did the reader groups (AI literacy, literature background) rate the four stories in a different pattern? It treats the 1–5 ratings as ordinary numbers, so it's simpler than the ordinal model and relies on assumptions the ordinal model doesn't make. We ran both to see if they agreed, and they did. Neither found a significant difference between the groups (AI literacy p = .410, literature background p = .421).",
+   "checks": [
+    [
+     "partly",
+     "Ratings are equally spaced",
+     "Not exactly true for 1–5 ratings, which is why we also ran the ordinal model."
+    ],
+    [
+     "mostly",
+     "People are independent",
+     "Mostly true, though a couple of responses came from family members."
+    ],
+    [
+     "holds",
+     "Each person's general rating tendency is roughly normal across people",
+     "Checked: the readers' estimated baselines show no real skew (Shapiro–Wilk p = .81 and .76 in the two models)."
+    ],
+    [
+     "partly",
+     "Leftover errors are roughly normal with similar spread",
+     "Checked. The leftover errors lean a bit to the left, because a few very low ratings stretch that tail (skew about −0.6 to −0.8). Their spread is about the same across the four stories, but it differs between the two AI literacy groups. To make sure this didn't change the answer, we reran the group comparison as a permutation test: we shuffled which group each reader was in 1,000 times, which doesn't rely on normal errors. It gave p = .39 for AI literacy and p = .40 for literature background, the same conclusion as the model."
+    ]
+   ]
+  },
+  {
+   "name": "Holm correction",
+   "what": "Cuts down on false positives when you run lots of tests.",
+   "holm": true,
+   "body": "Comparing six pairs across several categories means running a lot of tests. Every extra test raises the chance of a false positive (a Type I error). Holm's correction adjusts the p-values to bring that chance back down. Every pairwise p-value on this page is Holm-corrected.",
+   "checks": []
+  }
+ ],
+ "SURVEY": [
+  {
+   "n": 1,
+   "t": "Presurvey",
+   "d": [
+    "Did you go to an English-speaking high school?",
+    "Level of education",
+    "How much do you read per week?",
+    "Age",
+    "How well versed are you in literature?"
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Story 1",
+   "d": [
+    "Read Story 1, then rate the six statements from 1 (strongly disagree) to 5 (strongly agree)."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Story 2",
+   "d": [
+    "Read Story 2, then rate the six statements from 1 to 5."
+   ]
+  },
+  {
+   "n": 4,
+   "t": "Story 3",
+   "d": [
+    "Read Story 3, then rate the six statements from 1 to 5."
+   ]
+  },
+  {
+   "n": 5,
+   "t": "Story 4",
+   "d": [
+    "Read Story 4, then rate the six statements from 1 to 5."
+   ]
+  },
+  {
+   "n": 6,
+   "t": "Post survey",
+   "d": [
+    "Which aspect stood out most during the survey? (written response)",
+    "Which story was your favorite?",
+    "Readers were told not to change their ratings once they started this section."
+   ]
+  },
+  {
+   "n": 7,
+   "t": "Post-post survey",
+   "d": [
+    "How often do you use AI?",
+    "How would you rate your AI literacy?"
+   ]
+  }
+ ],
+ "CI": {
+  "Overall": [
+   [
+    3.56,
+    3.9
+   ],
+   [
+    3.16,
+    3.56
+   ],
+   [
+    3.06,
+    3.54
+   ],
+   [
+    3.67,
+    4.06
+   ]
+  ],
+  "Understanding": [
+   [
+    3.8,
+    4.2
+   ],
+   [
+    3.43,
+    3.88
+   ],
+   [
+    3.2,
+    3.74
+   ],
+   [
+    3.97,
+    4.43
+   ]
+  ],
+  "Tension": [
+   [
+    3.64,
+    4.1
+   ],
+   [
+    3.1,
+    3.59
+   ],
+   [
+    3.32,
+    3.88
+   ],
+   [
+    3.61,
+    4.21
+   ]
+  ],
+  "Characters": [
+   [
+    3.8,
+    4.27
+   ],
+   [
+    3.33,
+    3.8
+   ],
+   [
+    2.98,
+    3.53
+   ],
+   [
+    3.77,
+    4.19
+   ]
+  ],
+  "Connection": [
+   [
+    3.13,
+    3.63
+   ],
+   [
+    2.73,
+    3.19
+   ],
+   [
+    2.76,
+    3.38
+   ],
+   [
+    3.26,
+    3.69
+   ]
+  ],
+  "Language": [
+   [
+    3.25,
+    3.77
+   ],
+   [
+    3.15,
+    3.61
+   ],
+   [
+    3.17,
+    3.81
+   ],
+   [
+    3.8,
+    4.27
+   ]
+  ],
+  "Ending": [
+   [
+    3.32,
+    3.84
+   ],
+   [
+    2.96,
+    3.51
+   ],
+   [
+    2.61,
+    3.21
+   ],
+   [
+    3.33,
+    3.83
+   ]
+  ]
+ }
+}
+</script>
+<script id="report-capture">
+/* Snapshot the page's own source before any script changes it, so "Edit text" can republish clean HTML. */
+(function(){
+  var SEL = "main h1,main h2,main h3,main h4,main p,main li,main dt,main dd,main blockquote,main .tile .v,main .tile .s,footer .wrap > div";
+  function pick(root){
+    var out = [];
+    root.querySelectorAll(SEL).forEach(function(el){
+      if (el.id) return;
+      if (el.querySelector("button,input,select,textarea,svg,[id]")) return;
+      if (!el.textContent.trim()) return;
+      for (var i = 0; i < out.length; i++) { if (out[i].contains(el)) return; }
+      out.push(el);
+    });
+    return out;
+  }
+  var h = document.body.innerHTML;
+  var a = h.indexOf("<!" + "--report-src-->");
+  var b = h.indexOf("<scr" + "ipt id=\"report-capture\"");
+  window.__reportPick = pick;
+  window.__reportSrc = (a >= 0 && b > a) ? h.slice(a, b) : null;
+  window.__reportEditables = pick(document);
+})();
+</script>
+<script id="report-main">
+(function(){
+"use strict";
+/* ================= DATA: stored as JSON in #report-data so "Edit data" can change it ================= */
+var D = JSON.parse(document.getElementById("report-data").textContent);
+var S=D.S, N=D.N, CATS=D.CATS, CAT_S=D.CAT_S, RATINGS=D.RATINGS, PAIRS=D.PAIRS, TABLE2=D.TABLE2, TESTS=D.TESTS, GROUPS=D.GROUPS, GTEST=D.GTEST, SUBG=D.SUBG, DEMO=D.DEMO, METHODS=D.METHODS, SURVEY=D.SURVEY, CI=D.CI||{};
+var CHECK = {holds:["ok","✓ Holds"], mostly:["warn","~ Mostly"], partly:["warn","~ Not exactly"], fails:["bad","✗ Not met"], unchecked:["neutral","? Not assessed"]};
+/* ================= helpers ================= */
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function T(s){return S[s].type}
+function tl(s){return T(s)==="ai"?"AI":"human"}
+function nm(s){return "Story "+s+" ("+tl(s)+")"}
+function mk(s,size,num){
+  size=size||12; var t=T(s);
+  var shape = t==="human" ? '<circle class="ring" cx="8" cy="8" r="7"/>' : '<path class="ring" d="M8 0.5 L15.5 8 L8 15.5 L0.5 8Z"/>';
+  var txt = num ? '<text x="8" y="8.4" text-anchor="middle" dominant-baseline="middle">'+s+'</text>' : "";
+  return '<svg class="mk '+t+'" viewBox="0 0 16 16" width="'+size+'" height="'+size+'" aria-hidden="true">'+shape+txt+'</svg>';
+}
+function pnum(p){return p.charAt(0)==="<" ? 0.0005 : parseFloat(p)}
+function lvl(p){var v=pnum(p); return v<.05?"sig":(v<.10?"border":"ns")}
+var LVL_TXT={sig:"Significant",border:"Borderline",ns:"Not significant"};
+function fmtP(p){return p.charAt(0)==="<" ? "p "+p.replace("<","< ") : "p = "+p}
+function pct(n,t){return Math.round(n/t*1000)/10}
+
+/* ================= tooltip ================= */
+var tip=$("#tip"), tipFor=null;
+function showTip(el){
+  var txt=el.getAttribute("data-tip"); if(!txt) return;
+  tip.innerHTML=txt; tip.classList.add("on"); tipFor=el;
+  var r=el.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight;
+  var x=r.left+r.width/2-tw/2, y=r.top-th-8;
+  x=Math.max(8,Math.min(window.innerWidth-tw-8,x));
+  if(y<70) y=r.bottom+8;
+  tip.style.left=x+"px"; tip.style.top=y+"px";
+}
+function hideTip(){tip.classList.remove("on"); tipFor=null}
+document.addEventListener("pointerover",function(e){var el=e.target.closest&&e.target.closest("[data-tip]"); if(el) showTip(el); else if(tipFor) hideTip();});
+document.addEventListener("focusin",function(e){var el=e.target.closest&&e.target.closest("[data-tip]"); if(el) showTip(el);});
+document.addEventListener("focusout",hideTip);
+window.addEventListener("scroll",function(){if(tipFor) hideTip()},{passive:true});
+
+/* ================= taste test ================= */
+var guesses={1:null,2:null,3:null,4:null}, revealed=false;
+function renderSamples(){
+  var h="";
+  [1,2,3,4].forEach(function(s){
+    var st=S[s], g=guesses[s];
+    var cls="sample"+(revealed?" rev "+st.type:"");
+    h+='<article class="'+cls+'" data-s="'+s+'">'
+      +'<div class="sample-top"><div class="sample-num"><span>Story</span>'+s+'</div>'
+      +'<a class="readlink" href="'+st.url+'" target="_blank" rel="noopener">Read it ↗</a></div>'
+      +'<div class="seg guess" role="group" aria-label="Your guess for Story '+s+'">'
+      +'<button type="button" id="g'+s+'-h" data-s="'+s+'" data-g="human" aria-pressed="'+(g==="human")+'">Human</button>'
+      +'<button type="button" id="g'+s+'-a" data-s="'+s+'" data-g="ai" aria-pressed="'+(g==="ai")+'">AI</button></div>';
+    if(revealed){
+      var right = g ? (g===st.type) : null;
+      h+='<div class="answer">'
+        +'<div class="type">'+mk(s,14)+(st.type==="ai"?"AI-generated":"Human-written")+'</div>'
+        +'<div class="src">'+esc(st.src)+'</div>'
+        +'<div class="kv"><span>Overall rating</span><b>'+st.overall.toFixed(2)+' / 5</b></div>'
+        +'<div class="kv"><span>Favorite of</span><b>'+st.fav+' readers ('+pct(st.fav,N)+'%)</b></div>'
+        +(right===null?'':'<div class="verdict '+(right?"right":"wrong")+'">'+(right?"✓ You got it":"✗ Not this time")+'</div>')
+        +'</div>';
+    }
+    h+='</article>';
+  });
+  $("#samples").innerHTML=h;
+  var made=Object.keys(guesses).filter(function(k){return guesses[k]}).length;
+  if(revealed){
+    var correct=[1,2,3,4].filter(function(s){return guesses[s]===S[s].type}).length;
+    $("#score").textContent = made ? ("You got "+correct+" of "+made+" right. The AI stories were 2 and 4.") : "The AI stories were 2 and 4.";
+    $("#reveal").textContent="Hide answers"; $("#reveal").className="btn ghost";
+  } else {
+    $("#score").textContent = made===4 ? "All four marked. Ready to reveal." : (made ? made+" of 4 marked." : "Mark each story first, or skip straight to the answers.");
+    $("#reveal").textContent="Reveal answers"; $("#reveal").className="btn";
+  }
+}
+$("#samples").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-g]"); if(!b) return;
+  var s=b.getAttribute("data-s"), g=b.getAttribute("data-g");
+  guesses[s] = guesses[s]===g ? null : g;
+  renderSamples();
+  var again=document.getElementById(b.id); if(again) again.focus();
+});
+$("#reveal").addEventListener("click",function(){
+  if(revealed){revealed=false; guesses={1:null,2:null,3:null,4:null};} else revealed=true;
+  renderSamples();
+});
+renderSamples();
+
+/* story links in process */
+function renderStoryLinks(){
+$("#storylinks").innerHTML=[1,2,3,4].map(function(s){
+  return '<a class="chip" href="'+S[s].url+'" target="_blank" rel="noopener">'+mk(s,11)+'Story '+s+' ↗</a>';
+}).join("");
+}
+renderStoryLinks();
+
+/* ================= process tabs ================= */
+$$(".stages [role=tab]").forEach(function(btn){
+  btn.addEventListener("click",function(){selectStage(btn.getAttribute("data-stage"))});
+  btn.addEventListener("keydown",function(e){
+    var n=+btn.getAttribute("data-stage");
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+      e.preventDefault(); n = e.key==="ArrowRight" ? (n%4)+1 : ((n+2)%4)+1;
+      selectStage(n); $("#st-"+n).focus();
+    }
+  });
+});
+function selectStage(n){
+  $$(".stages [role=tab]").forEach(function(b){
+    var on=b.getAttribute("data-stage")==String(n);
+    b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1;
+  });
+  for(var i=1;i<=4;i++){ $("#sp-"+i).hidden = (String(i)!==String(n)); }
+}
+selectStage(1);
+
+/* survey timeline */
+var tlSel=1;
+function renderTimeline(){
+  $("#timeline").innerHTML=SURVEY.map(function(x){
+    var icon = (x.n>=2&&x.n<=5) ? mk(x.n-1,11) : "";
+    return '<button type="button" id="tl-'+x.n+'" data-n="'+x.n+'" aria-pressed="'+(x.n===tlSel)+'"><span class="n">'+x.n+'</span>'+icon+esc(x.t)+'</button>';
+  }).join("");
+  var x=SURVEY[tlSel-1];
+  $("#tl-detail").innerHTML='<h4>'+x.n+'. '+esc(x.t)+'</h4><ul>'+x.d.map(function(d){return "<li>"+esc(d)+"</li>"}).join("")+'</ul>';
+}
+$("#timeline").addEventListener("click",function(e){var b=e.target.closest("button[data-n]"); if(!b) return; tlSel=+b.getAttribute("data-n"); renderTimeline(); $("#tl-"+tlSel).focus();});
+renderTimeline();
+
+/* goto buttons */
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-goto]"); if(!b) return;
+  var t=document.getElementById(b.getAttribute("data-goto")); if(t) t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+});
+
+/* ================= demographics ================= */
+var demoSel=0;
+function renderDemo(){
+  $("#demo-tabs").innerHTML=DEMO.map(function(d,i){
+    return '<button type="button" role="tab" id="demo-'+d.k+'" aria-selected="'+(i===demoSel)+'" data-i="'+i+'">'+esc(d.label)+'</button>';
+  }).join("");
+  var d=DEMO[demoSel], max=Math.max.apply(null,d.rows.map(function(r){return r[1]}));
+  $("#demo-bars").innerHTML=d.rows.map(function(r){
+    var w=r[1]/max*100;
+    return '<div class="bar-row"><div class="bar-label">'+esc(r[0])+'</div><div class="bar-track" data-tip="'+esc(d.label)+': '+esc(r[0])+'<br>'+r[1]+' of '+N+' readers ('+Math.round(r[1]/N*100)+'%)" tabindex="0">'
+      +'<div class="bar-fill" style="width:'+w+'%"></div><div class="bar-val" style="left:'+w+'%"><b>'+r[1]+'</b> ('+Math.round(r[1]/N*100)+'%)</div></div></div>';
+  }).join("");
+  $("#demo-take").textContent=d.take;
+}
+$("#demo-tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-i]"); if(!b) return; demoSel=+b.getAttribute("data-i"); renderDemo(); var nb=$("#demo-"+DEMO[demoSel].k); if(nb) nb.focus();});
+renderDemo();
+
+/* ================= methods ================= */
+function renderMethods(){
+var openIdx=$$("#methods-acc details").map(function(d,i){return d.open?i:-1}).filter(function(i){return i>=0});
+$("#methods-acc").innerHTML=METHODS.map(function(m,i){
+  var checks = m.checks.length ? '<div><div class="minihead">Conditions</div><ul class="checks">'+m.checks.map(function(c){
+      var k=CHECK[c[0]]; return '<li><span class="pill '+k[0]+'">'+k[1]+'</span><span><b>'+esc(c[1])+'.</b> '+esc(c[2])+'</span></li>';
+    }).join("")+'</ul></div>' : "";
+  var holm = m.holm ? '<div class="holm"><label for="holm-k">Illustration: run <span id="holm-kv">6</span> independent tests at α = .05</label>'
+      +'<input type="range" id="holm-k" min="1" max="42" value="6" step="1">'
+      +'<div class="meter"><div id="holm-bar"></div></div>'
+      +'<div><span class="big" id="holm-p">26%</span> <span class="small">chance of at least one false positive with no correction (1 − 0.95<sup>k</sup>)</span></div>'
+      +'<p class="small" style="margin:10px 0 0">Holm\'s fix: sort the p-values from smallest to largest. Compare the smallest with .05 ÷ k, the next with .05 ÷ (k − 1), and so on. Stop at the first one that misses. Six pairs × seven measures (the overall score plus each of the six statements) is 42 comparisons.</p></div>' : "";
+  return '<details class="m"'+((openIdx.length?openIdx.indexOf(i)>=0:i===0)?" open":"")+'><summary><div><h3>'+esc(m.name)+'</h3><span class="what">'+esc(m.what)+'</span></div><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></summary>'
+    +'<div class="body"><p style="margin:0">'+esc(m.body)+'</p>'+checks+holm+'</div></details>';
+}).join("");
+function holmUpdate(){
+  var k=+$("#holm-k").value, p=1-Math.pow(.95,k);
+  $("#holm-kv").textContent=k; $("#holm-p").textContent=Math.round(p*100)+"%"; $("#holm-bar").style.width=(p*100)+"%";
+}
+var hk=$("#holm-k"); if(hk){hk.addEventListener("input",holmUpdate); holmUpdate();}
+}
+renderMethods();
+
+/* ================= ratings dot plot ================= */
+var D0=2.4, D1=4.5, focus=null;
+function ciOf(c,s){var a=CI[c]&&CI[c][s-1]; return (a&&a.length===2&&isFinite(a[0])&&isFinite(a[1]))?a:null}
+function ciTxt(a,dp){dp=dp==null?2:dp; return a?a[0].toFixed(dp)+"–"+a[1].toFixed(dp):""}
+function px(v,a,b){return ((v-a)/(b-a)*100).toFixed(2)+"%"}
+function axisRow(a,b,ticks,labelCol){
+  var t=ticks.map(function(v){return '<span class="tick" style="left:'+px(v,a,b)+'">'+v.toFixed(1)+'</span>'}).join("");
+  return '<div class="dp-axis"><div>'+(labelCol||"")+'</div><div class="track" style="height:18px"><div class="inner">'+t+'</div></div></div>';
+}
+function grid(a,b,ticks){return ticks.map(function(v){return '<span class="gl" style="left:'+px(v,a,b)+'"></span>'}).join("")}
+function renderRatings(){
+  var ticks=[2.5,3.0,3.5,4.0], h='<div class="dp"'+(focus?' data-focus="'+focus+'"':'')+'>'+axisRow(D0,D1,ticks);
+  CATS.forEach(function(c){
+    h+='<div class="dp-cat">'+c+'</div>';
+    [1,2,3,4].forEach(function(s){
+      var v=RATINGS[c][s-1], x=px(v,D0,D1), ci=ciOf(c,s), ciTip=ci?'<br>95% CI '+ciTxt(ci):'';
+      h+='<div class="dp-row" data-s="'+s+'"><div class="dp-label">'+mk(s,11)+'Story '+s+' <span class="ty muted">('+tl(s)+')</span></div>'
+        +'<div class="track"><div class="inner">'+grid(D0,D1,ticks)
+        +(ci?'<span class="ci" style="left:'+px(ci[0],D0,D1)+';width:calc('+px(ci[1],D0,D1)+' - '+px(ci[0],D0,D1)+')"></span>':'<span class="stem" style="width:'+x+'"></span>')
+        +'<button type="button" class="dot" style="left:'+x+'" data-tip="'+nm(s)+'<br>'+c+': <b>'+v.toFixed(2)+'</b> / 5'+ciTip+'" aria-label="'+nm(s)+', '+c+', '+v.toFixed(2)+' out of 5'+(ci?', 95% confidence interval '+ciTxt(ci):'')+'">'+mk(s,13)+'</button>'
+        +'<span class="dval" style="left:'+(ci?px(ci[1],D0,D1):x)+'">'+v.toFixed(2)+'</span>'
+        +'</div></div></div>';
+    });
+  });
+  h+='</div>';
+  $("#ratings-chart").innerHTML=h;
+  var t='<table class="data"><thead><tr><th>Category</th>'+[1,2,3,4].map(function(s){return '<th>'+mk(s,10)+' Story '+s+'<br><span class="muted" style="font-weight:400">'+tl(s)+'</span></th>'}).join("")+'</tr></thead><tbody>';
+  CATS.forEach(function(c){
+    var mx=Math.max.apply(null,RATINGS[c]);
+    t+='<tr><th scope="row">'+c+'</th>'+RATINGS[c].map(function(v,i){var ci=ciOf(c,i+1); return '<td>'+(v===mx?'<b>'+v.toFixed(2)+'</b>':v.toFixed(2))+(ci?'<br><span class="muted" style="font-size:12px">'+ciTxt(ci)+'</span>':'')+'</td>'}).join("")+'</tr>';
+  });
+  $("#ratings-table").innerHTML=t+'</tbody></table><p class="note" style="margin-top:8px">Bold = highest in the category. Smaller numbers = 95% within-reader confidence interval.</p>';
+}
+function renderStoryChips(){
+  $("#story-chips").innerHTML=[1,2,3,4].map(function(s){
+    return '<button type="button" class="chip" id="hl-'+s+'" data-s="'+s+'" aria-pressed="'+(String(focus)===String(s))+'">'+mk(s,11)+'Story '+s+' · '+tl(s)+'</button>';
+  }).join("");
+}
+$("#story-chips").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-s]"); if(!b) return;
+  var s=b.getAttribute("data-s"); focus = String(focus)===s ? null : s;
+  renderStoryChips(); renderRatings(); $("#hl-"+s).focus();
+});
+$("#rv-chart").addEventListener("click",function(){setRV(false)});
+$("#rv-table").addEventListener("click",function(){setRV(true)});
+function setRV(tbl){
+  $("#rv-chart").setAttribute("aria-pressed",!tbl); $("#rv-table").setAttribute("aria-pressed",tbl);
+  $("#ratings-chart").hidden=tbl; $("#ratings-table").hidden=!tbl; $("#story-chips").parentNode.hidden=tbl;
+}
+renderStoryChips(); renderRatings();
+
+/* favorites */
+function renderFav(){
+  var order=[1,2,3,4].sort(function(a,b){return S[b].fav-S[a].fav}), max=Math.max(S[1].fav,S[2].fav,S[3].fav,S[4].fav,1);
+  $("#fav-bars").innerHTML=order.map(function(s){
+    var w=S[s].fav/max*100;
+    return '<div class="bar-row"><div class="bar-label">'+mk(s,11)+'Story '+s+'</div><div class="bar-track" tabindex="0" data-tip="'+nm(s)+'<br>Favorite of '+S[s].fav+' of '+N+' readers ('+pct(S[s].fav,N)+'%)">'
+      +'<div class="bar-fill '+T(s)+'" style="width:'+w+'%"></div><div class="bar-val" style="left:'+w+'%"><b>'+S[s].fav+'</b> ('+pct(S[s].fav,N)+'%)</div></div></div>';
+  }).join("");
+}
+renderFav();
+
+/* ================= pairwise explorer ================= */
+var grp="all", pairI=0, catI=null;
+var GKEYS=["all","aihigh","ailow","litlow","lithigh"];
+function renderGrpSeg(){
+  $("#grp-seg").innerHTML=GKEYS.map(function(k){
+    var g=GROUPS[k]; return '<button type="button" id="grp-'+k+'" data-k="'+k+'" aria-pressed="'+(k===grp)+'">'+esc(g.short)+' <span class="mono" style="font-size:12px;opacity:.75">'+g.n+'</span></button>';
+  }).join("");
+}
+$("#grp-seg").addEventListener("click",function(e){var b=e.target.closest("button[data-k]"); if(!b) return; setGroup(b.getAttribute("data-k")); $("#grp-"+grp).focus();});
+function setGroup(k){grp=k; renderGrpSeg(); renderHM(); renderDetail();}
+function parseCell(str){var a=str.split(" "); return {w:+a[0], p:a[1]};}
+function renderHM(){
+  var g=GROUPS[grp], h='<div></div>';
+  CATS.forEach(function(c,i){h+='<div class="hd"><span class="l">'+c+'</span><span class="s">'+CAT_S[i]+'</span></div>'});
+  PAIRS.forEach(function(pr,ri){
+    h+='<button type="button" class="rl" id="row-'+ri+'" data-r="'+ri+'" aria-pressed="'+(ri===pairI)+'" aria-label="'+nm(pr[0])+' versus '+nm(pr[1])+'">'+mk(pr[0],11)+pr[0]+'<span class="vs">vs</span>'+mk(pr[1],11)+pr[1]+'</button>';
+    g.rows[ri].forEach(function(cs,ci){
+      var c=parseCell(cs), L=lvl(c.p), ty=c.w?T(c.w):"tie";
+      var who = c.w ? ("Story "+c.w+" ("+tl(c.w)+") rated higher") : "No higher-rated story listed";
+      var tipTxt='<b>Story '+pr[0]+' vs Story '+pr[1]+'</b> · '+CATS[ci]+'<br>'+who+'<br>'+fmtP(c.p)+' · '+LVL_TXT[L];
+      h+='<button type="button" class="cell '+L+' '+ty+(ri===pairI&&ci===catI?' sel':'')+'" data-r="'+ri+'" data-c="'+ci+'" data-tip="'+esc(tipTxt)+'" aria-label="'+esc(tipTxt.replace(/<[^>]+>/g," "))+'">'
+        +'<span class="w">'+(c.w?"S"+c.w:"—")+'</span><span class="p">'+c.p+'</span></button>';
+    });
+  });
+  $("#hm").innerHTML=h;
+}
+$("#hm").addEventListener("click",function(e){
+  var b=e.target.closest("[data-r]"); if(!b) return;
+  pairI=+b.getAttribute("data-r"); catI=b.hasAttribute("data-c")?+b.getAttribute("data-c"):null;
+  var fid=b.id||null, fc=catI;
+  renderHM(); renderDetail();
+  var t = fid ? document.getElementById(fid) : $('#hm .cell[data-r="'+pairI+'"][data-c="'+fc+'"]'); if(t) t.focus();
+});
+function sigBadge(p){var L=lvl(p); return '<span class="sigdot '+L+'">'+(L==="sig"?"✓ ":"")+LVL_TXT[L]+'</span>'}
+var CATT={all:{Understanding:[['0.55',[27,7,21],['.007','.008','.006']],['0.73',[30,7,18],['<.001','.002','<.001']],['0.35',[23,9,23],['.036','.041','.185']],['0.53',[27,9,19],['.016','.021','.011']],['0.20',[18,13,24],['.376','.359','.257']],['0.18',[22,13,20],['.376','.359','.257']]],Tension:[['0.56',[28,11,16],['.019','.022','.013']],['0.31',[21,17,17],['.434','.562','.464']],['0.53',[28,7,20],['.006','.007','.015']],['0.27',[21,13,21],['.434','.430','.464']],['0.04',[19,18,18],['.857','.956','.898']],['-0.25',[14,26,15],['.434','.562','.464']]],Characters:[['0.42',[24,10,21],['.021','.026','.061']],['0.73',[30,7,18],['<.001','.001','<.001']],['0.47',[23,11,21],['.021','.026','.030']],['0.78',[30,10,15],['<.001','<.001','<.001']],['-0.05',[18,20,17],['.729','.801','.707']],['0.31',[22,16,17],['.214','.258','.180']]],Connection:[['0.51',[26,9,20],['.013','.021','.045']],['0.40',[23,12,20],['.139','.163','.134']],['0.42',[20,6,29],['.038','.031','.133']],['0.31',[23,16,16],['.471','.529','.288']],['0.09',[18,17,20],['1.000','1.000','1.000']],['-0.11',[21,19,15],['1.000','1.000','1.000']]],Language:[['0.65',[28,8,19],['<.001','<.001','.003']],['0.55',[24,11,20],['.033','.039','.029']],['0.13',[19,15,21],['1.000','1.000','1.000']],['0.02',[22,22,11],['1.000','1.000','1.000']],['0.53',[25,11,19],['.017','.022','.033']],['-0.11',[18,21,16],['1.000','1.000','1.000']]],Ending:[['0.35',[24,14,17],['.273','.324','.267']],['0.67',[31,11,13],['.006','.008','.004']],['0.35',[24,12,19],['.273','.324','.267']],['0.67',[27,9,19],['.008','.015','.004']],['0.00',[16,18,21],['1.000','.943','.958']],['0.33',[27,16,12],['.273','.324','.267']]]},aihigh:{Understanding:[['0.25',[8,3,13],['.441','.480','.499']],['0.42',[12,3,9],['.191','.247','.060']],['0.21',[7,3,14],['.511','.549','.714']],['0.38',[11,3,10],['.154','.190','.119']],['0.04',[7,6,11],['.788','.812','.714']],['0.17',[9,4,11],['.655','.673','.714']]],Tension:[['0.42',[13,6,5],['.384','.435','.209']],['-0.08',[6,8,10],['1.000','1.000','1.000']],['0.67',[13,2,9],['.015','.028','.039']],['0.17',[7,5,12],['1.000','1.000','1.000']],['-0.25',[6,7,11],['1.000','1.000','1.000']],['-0.50',[4,13,7],['.183','.228','.163']]],Characters:[['0.38',[11,6,7],['.441','.450','.535']],['0.33',[10,3,11],['.441','.450','.535']],['0.46',[10,6,8],['.441','.450','.374']],['0.42',[12,5,7],['.284','.305','.374']],['-0.08',[6,9,9],['1.000','1.000','1.000']],['-0.04',[7,7,10],['1.000','1.000','1.000']]],Connection:[['0.50',[10,3,11],['.295','.370','.223']],['0.29',[9,3,12],['.646','.745','.538']],['0.29',[8,3,13],['.922','.799','.894']],['0.08',[8,5,11],['1.000','1.000','1.000']],['0.21',[9,6,9],['1.000','1.000','1.000']],['-0.21',[6,8,10],['1.000','1.000','1.000']]],Language:[['0.38',[10,5,9],['.571','.618','.687']],['0.25',[7,4,13],['1.000','1.000','1.000']],['0.08',[8,7,9],['1.000','1.000','1.000']],['-0.04',[9,10,5],['1.000','1.000','1.000']],['0.29',[12,7,5],['.831','.826','.890']],['-0.12',[8,7,9],['1.000','1.000','1.000']]],Ending:[['0.38',[10,5,9],['.615','.571','.618']],['0.54',[13,3,8],['.205','.184','.113']],['0.38',[10,5,9],['.477','.528','.618']],['0.54',[10,2,12],['.205','.350','.114']],['0.00',[6,6,12],['1.000','1.000','.910']],['0.17',[12,7,5],['1.000','1.000','.632']]]},ailow:{Understanding:[['0.77',[19,4,8],['.026','.037','.019']],['0.97',[18,4,9],['.007','.014','.002']],['0.45',[16,6,9],['.130','.164','.365']],['0.65',[16,6,9],['.130','.164','.089']],['0.32',[11,7,13],['.372','.318','.365']],['0.19',[13,9,9],['.522','.466','.456']]],Tension:[['0.68',[15,5,11],['.120','.135','.096']],['0.61',[15,9,7],['.299','.318','.210']],['0.42',[15,5,11],['.299','.318','.321']],['0.35',[14,8,9],['.570','.598','.510']],['0.26',[13,11,7],['.760','.954','1.000']],['-0.06',[10,13,8],['.831','.954','1.000']]],Characters:[['0.45',[13,4,14],['.097','.124','.128']],['1.03',[20,4,7],['.003','.006','<.001']],['0.48',[13,5,13],['.100','.124','.128']],['1.06',[18,5,8],['.002','.004','<.001']],['-0.03',[12,11,8],['.889','.937','.881']],['0.58',[15,9,7],['.100','.124','.128']]],Connection:[['0.52',[16,6,9],['.105','.134','.366']],['0.48',[14,9,8],['.452','.517','.382']],['0.52',[12,3,16],['.080','.081','.366']],['0.48',[15,11,5],['.452','.517','.382']],['0.00',[9,11,11],['1.000','1.000','1.000']],['-0.03',[15,11,5],['1.000','1.000','1.000']]],Language:[['0.87',[18,3,10],['.001','.004','.011']],['0.77',[17,7,7],['.051','.075','.042']],['0.16',[11,8,12],['1.000','1.000','1.000']],['0.06',[13,12,6],['1.000','1.000','1.000']],['0.71',[13,4,14],['.051','.067','.086']],['-0.10',[10,14,7],['1.000','1.000','1.000']]],Ending:[['0.32',[14,9,8],['.660','.682','.784']],['0.77',[18,8,5],['.070','.094','.066']],['0.32',[14,7,10],['.660','.695','.784']],['0.77',[17,7,7],['.085','.099','.057']],['0.00',[10,12,9],['1.000','.946','.860']],['0.45',[15,9,7],['.660','.572','.460']]]},litlow:{Understanding:[['0.86',[17,2,10],['.002','.005','.004']],['0.97',[19,2,8],['.002','.005','<.001']],['0.48',[15,4,10],['.096','.102','.225']],['0.59',[17,6,6],['.143','.171','.078']],['0.38',[11,6,12],['.188','.176','.225']],['0.10',[13,6,10],['.703','.558','.539']]],Tension:[['0.45',[15,8,6],['.363','.416','.372']],['0.24',[11,10,8],['1.000','1.000','1.000']],['0.62',[17,4,8],['.092','.116','.062']],['0.41',[12,5,12],['.314','.377','.372']],['-0.17',[9,11,9],['1.000','1.000','1.000']],['-0.21',[7,12,10],['1.000','1.000','1.000']]],Characters:[['0.45',[12,5,12],['.120','.126','.228']],['0.86',[18,3,8],['.002','.005','.002']],['0.41',[12,6,11],['.169','.195','.228']],['0.83',[17,5,7],['.006','.009','.002']],['0.03',[9,11,9],['.869','.798','.921']],['0.41',[12,6,11],['.169','.195','.228']]],Connection:[['0.34',[12,5,12],['.230','.256','.657']],['0.52',[13,5,11],['.224','.256','.150']],['0.52',[13,4,12],['.224','.188','.150']],['0.69',[16,6,7],['.135','.154','.019']],['-0.17',[7,12,10],['.866','.727','.657']],['0.17',[14,7,8],['.866','.727','.657']]],Language:[['0.66',[16,5,8],['.022','.031','.069']],['0.79',[16,4,9],['.028','.035','.009']],['0.34',[12,7,10],['.534','.446','.506']],['0.48',[16,7,6],['.359','.381','.134']],['0.31',[11,8,10],['.534','.544','.506']],['0.14',[12,8,9],['.620','.717','.506']]],Ending:[['0.59',[16,6,7],['.067','.105','.167']],['0.93',[17,4,8],['.005','.007','.006']],['0.55',[17,5,7],['.151','.174','.167']],['0.90',[16,4,9],['.048','.105','.006']],['0.03',[7,10,12],['.897','1.000','.939']],['0.34',[15,8,6],['.477','.421','.307']]]},lithigh:{Understanding:[['0.19',[10,5,11],['1.000','1.000','1.000']],['0.46',[11,5,10],['.381','.478','.235']],['0.19',[8,5,13],['1.000','1.000','1.000']],['0.46',[10,3,13],['.185','.214','.315']],['0.00',[7,7,12],['1.000','1.000','1.000']],['0.27',[9,7,10],['1.000','1.000','1.000']]],Tension:[['0.69',[13,3,10],['.114','.123','.057']],['0.38',[10,7,9],['.929','.949','.701']],['0.42',[11,3,12],['.123','.139','.477']],['0.12',[9,8,9],['.933','.949','.837']],['0.27',[10,7,9],['.933','.949','.701']],['-0.31',[7,14,5],['.933','.949','.618']]],Characters:[['0.38',[12,5,9],['.259','.334','.372']],['0.58',[12,4,10],['.250','.334','.210']],['0.54',[11,5,10],['.250','.285','.226']],['0.73',[13,5,8],['.081','.107','.100']],['-0.15',[9,9,8],['1.000','1.000','1.000']],['0.19',[10,10,6],['1.000','1.000','1.000']]],Connection:[['0.69',[14,4,8],['.078','.113','.054']],['0.27',[10,7,9],['.674','.711','.837']],['0.31',[7,2,17],['.364','.404','.837']],['-0.12',[7,10,9],['.713','.711','.837']],['0.38',[11,5,10],['.364','.404','.452']],['-0.42',[7,12,7],['.511','.501','.452']]],Language:[['0.65',[12,3,11],['.042','.057','.069']],['0.27',[8,7,11],['.745','1.000','1.000']],['-0.12',[7,8,11],['.745','1.000','1.000']],['-0.50',[6,15,5],['.500','.491','.170']],['0.77',[14,3,9],['.020','.027','.044']],['-0.38',[6,13,7],['.631','.491','.214']]],Ending:[['0.08',[8,8,10],['1.000','1.000','1.000']],['0.38',[14,7,5],['1.000','1.000','.824']],['0.12',[7,7,12],['1.000','1.000','1.000']],['0.42',[11,5,10],['.466','.496','.824']],['-0.04',[9,8,9],['1.000','1.000','1.000']],['0.31',[12,8,6],['1.000','1.000','.824']]]}};
+function renderDetail(){
+  var pr=PAIRS[pairI], a=pr[0], b=pr[1], g=GROUPS[grp], row=g.rows[pairI].map(parseCell);
+  var h='<div class="detail-title">'+mk(a,14)+nm(a)+' <span class="muted" style="font-weight:400">vs</span> '+mk(b,14)+nm(b)+'<span class="pill neutral" style="margin-left:4px">'+esc(g.label)+' · n = '+g.n+'</span></div>';
+  var sigCats=row.map(function(c,i){return lvl(c.p)==="sig"?CATS[i]:null}).filter(Boolean);
+  var t2=grp==="all"?TABLE2[pairI]:(g.t2&&g.t2[pairI]);
+  var MEANS=(grp!=="all"&&g.means)?g.means:RATINGS;
+  var ticks=[2.5,3.0,3.5,4.0], dumb=axisRow(D0,D1,ticks);
+  CATS.forEach(function(c,ci){
+    var va=MEANS[c][a-1], vb=MEANS[c][b-1], lo=Math.min(va,vb), hi=Math.max(va,vb), L=lvl(row[ci].p);
+    dumb+='<div class="dp-row'+(catI===ci?' row-sel':'')+'" style="border-radius:6px"><div class="dp-label">'+c+(L==="sig"?' <span title="Significant" style="color:var(--ok)">✓</span>':'')+'</div><div class="track"><div class="inner">'+grid(D0,D1,ticks)
+      +'<span class="stem" style="left:'+px(lo,D0,D1)+';width:calc('+px(hi,D0,D1)+' - '+px(lo,D0,D1)+');height:2px;margin-top:-1px"></span>'
+      +'<button type="button" class="dot" style="left:'+px(va,D0,D1)+'" data-tip="'+nm(a)+' · '+c+': <b>'+va.toFixed(2)+'</b>">'+mk(a,12)+'</button>'
+      +'<button type="button" class="dot" style="left:'+px(vb,D0,D1)+'" data-tip="'+nm(b)+' · '+c+': <b>'+vb.toFixed(2)+'</b>">'+mk(b,12)+'</button>'
+      +'<span class="dval" style="left:'+px(hi,D0,D1)+'">'+(Math.round((hi-lo)*100)/100).toFixed(2)+'</span>'
+      +'</div></div></div>';
+  });
+  var right='<div><div class="minihead">Average ratings by category'+(grp==="all"?'':' in this group')+' · gap shown at right</div><div class="dp">'+dumb+'</div><p class="note" style="margin-top:6px">✓ = significant paired t-test for that category.</p></div>';
+  var cname=(catI!=null&&catI>0)?CATS[catI]:null, cset=(cname&&CATT[grp])?CATT[grp][cname]:null, ctr=cset?cset[pairI]:null;
+  if(ctr){
+    var cd=parseFloat(ctr[0]), cf=!(cd<0), cwS=cf?a:b, coS=cf?b:a, cl=cname.toLowerCase();
+    var cpw=cf?ctr[1][0]:ctr[1][1], cpo=cf?ctr[1][1]:ctr[1][0], cpt=ctr[1][2];
+    var ccw=T(cwS)==="ai"?"var(--ai)":"var(--human)", cco=T(coS)==="ai"?"var(--ai)":"var(--human)";
+    var cseg='<div class="segbar" role="img" aria-label="'+cpw+' readers rated Story '+cwS+' higher on '+cl+', '+cpo+' rated Story '+coS+' higher, '+cpt+' gave the same rating">'
+      +'<div style="flex:'+cpw+';background:'+ccw+'" data-tip="Rated Story '+cwS+' higher: '+cpw+' readers">'+cpw+'</div>'
+      +'<div style="flex:'+cpo+';background:color-mix(in srgb, '+cco+' 45%, var(--surface));color:var(--ink)" data-tip="Rated Story '+coS+' higher: '+cpo+' readers">'+cpo+'</div>'
+      +'<div class="tie" style="flex:'+cpt+'" data-tip="Gave both the same rating: '+cpt+' readers">'+cpt+'</div></div>'
+      +'<div class="seg-legend"><span><span class="sw" style="background:'+ccw+'"></span>Story '+cwS+' higher</span><span><span class="sw" style="background:color-mix(in srgb, '+cco+' 45%, var(--surface))"></span>Story '+coS+' higher</span><span><span class="sw" style="background:var(--surface-2)"></span>Same rating</span></div>';
+    var CT=["Paired t-test","Wilcoxon signed-rank","Ordinal model"];
+    var ctests='<ul class="tests">'+CT.map(function(n,i){return '<li><span>'+n+'</span><span class="pv">'+ctr[2][i]+' '+sigBadge(ctr[2][i])+'</span></li>'}).join("")+'</ul>';
+    var cn=ctr[2].filter(function(p){return lvl(p)==="sig"}).length;
+    var csum=cn===3?"All three tests find this gap significant.":(cn===0?"None of the three tests find this gap significant.":cn+" of the three tests find this gap significant.");
+    h+='<p style="margin:0">'+(Math.abs(cd)<0.005?'On <b>'+cl+'</b>, the two stories had the same average rating. ':'On <b>'+cl+'</b>, <b>Story '+cwS+'</b> was rated higher by <b>'+Math.abs(cd).toFixed(2)+' points</b> on average. ')+csum+'</p>';
+    h+='<div class="detail-grid"><div><div class="minihead">Which story each reader rated higher on '+cl+'</div>'+cseg+'<div class="minihead" style="margin-top:18px">Tests for '+cl+'</div>'+ctests
+      +'<p class="note" style="margin-top:6px">Hotelling\'s T² isn\'t used here because it tests all six statements together, not one at a time. Click Overall to see it. p-values are Holm-corrected across the six pairs.</p></div>'+right+'</div>';
+  } else if(t2){
+    var dn=parseFloat(t2.d), fw=!(dn<0), w=fw?a:b, o=fw?b:a;
+    var pw=fw?t2.pref[0]:t2.pref[1], po=fw?t2.pref[1]:t2.pref[0], pt=t2.pref[2];
+    var cw=T(w)==="ai"?"var(--ai)":"var(--human)", co=T(o)==="ai"?"var(--ai)":"var(--human)";
+    var seg='<div class="segbar" role="img" aria-label="'+pw+' readers preferred Story '+w+', '+po+' preferred Story '+o+', '+pt+' tied">'
+      +'<div style="flex:'+pw+';background:'+cw+'" data-tip="Preferred Story '+w+': '+pw+' readers">'+pw+'</div>'
+      +'<div style="flex:'+po+';background:color-mix(in srgb, '+co+' 45%, var(--surface));color:var(--ink)" data-tip="Preferred Story '+o+': '+po+' readers">'+po+'</div>'
+      +'<div class="tie" style="flex:'+pt+'" data-tip="Rated them the same: '+pt+' readers">'+pt+'</div></div>'
+      +'<div class="seg-legend"><span><span class="sw" style="background:'+cw+'"></span>Preferred Story '+w+'</span><span><span class="sw" style="background:color-mix(in srgb, '+co+' 45%, var(--surface))"></span>Preferred Story '+o+'</span><span><span class="sw" style="background:var(--surface-2)"></span>Tied</span></div>';
+    var tests='<ul class="tests">'+TESTS.map(function(n,i){return '<li><span>'+n+'</span><span class="pv">'+t2.p[i]+' '+sigBadge(t2.p[i])+'</span></li>'}).join("")+'</ul>';
+    var o3=[0,1,3].filter(function(i){return lvl(t2.p[i])==="sig"}).length, hs=lvl(t2.p[2])==="sig", HT="Hotelling's T², which compares all six statements at once,";
+    var summ=(o3===3?"All three tests of the overall score find this gap significant":(o3===0?"None of the three tests of the overall score find this gap significant":o3+" of the three tests of the overall score find this gap significant"))
+      +(o3>0?(hs?", and "+HT+" also finds a difference.":", but "+HT+" doesn't."):(hs?". "+HT+" does find a difference.":", and neither does "+HT.replace(/,$/,"")+"."));
+    var gci=(t2.ci&&t2.ci.length===2)?(fw?[+t2.ci[0],+t2.ci[1]]:[-t2.ci[1],-t2.ci[0]]):null;
+    h+='<p style="margin:0">Overall, <b>Story '+w+'</b> was rated higher by <b>'+Math.abs(dn).toFixed(2)+' points</b> on average'+(gci?' (95% CI '+gci[0].toFixed(2)+' to '+gci[1].toFixed(2)+(gci[0]<=0?', which includes zero':'')+')':'')+'. '+summ+'</p>';
+    h+='<div class="detail-grid"><div><div class="minihead">Which story each reader preferred</div>'+seg+'<div class="minihead" style="margin-top:18px">Four tests</div>'+tests
+      +'<p class="note" style="margin-top:6px">The paired t-test, Wilcoxon test and ordinal model compare overall ratings. Hotelling\'s T² compares all six statements at once. p-values are Holm-corrected across the six pairs. Click a statement\'s cell to see the tests for that statement alone.</p></div>'+right+'</div>';
+  } else {
+    h+='<div class="detail-grid">'+right+'</div>';
+  }
+  if(grp!=="all"){
+    var gt=GTEST[g.test];
+    h+='<div class="gtest" style="margin-top:0"><b style="font-family:var(--f-display)">Do the '+esc(gt.name)+' groups rank the stories differently?</b><span class="pv">Ordinal model p = '+gt.ord+'</span><span class="pv">Linear model p = '+gt.lin+'</span><span class="pill neutral">No significant difference</span></div>'
+      +'<p class="small muted" style="margin:0">Each reader group is smaller than the full sample, which pushes p-values up, so fewer differences reach significance.</p>';
+  }
+  $("#detail").innerHTML=h;
+}
+renderGrpSeg(); renderHM(); renderDetail();
+
+/* ================= subgroup plot ================= */
+var sgSel="ai", G0=3.0, G1=4.2;
+function renderSG(){
+  var d=SUBG[sgSel], ticks=[3.0,3.2,3.4,3.6,3.8,4.0,4.2];
+  $$("#sg-seg button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-k")===sgSel)});
+  $("#sg-title").textContent=d.title;
+  var h='<div class="sg-row axis"><div></div><div class="track" style="height:18px"><div class="inner">'+ticks.map(function(v){return '<span class="tick" style="left:'+px(v,G0,G1)+'">'+v.toFixed(1)+'</span>'}).join("")+'</div></div></div>';
+  d.rows.forEach(function(r){
+    var lo=Math.min.apply(null,r.v), hi=Math.max.apply(null,r.v);
+    var btn = r.key ? '<button class="linkbtn" type="button" data-grp="'+r.key+'" style="font-size:12px;font-weight:500">p-values →</button>' : '';
+    h+='<div class="sg-row"><div class="sg-label">'+esc(r.label)+'<small>n = '+r.n+'</small>'+btn+'</div><div class="track"><div class="inner">'+grid(G0,G1,ticks)
+      +'<span class="sg-line" style="left:'+px(lo,G0,G1)+';width:calc('+px(hi,G0,G1)+' - '+px(lo,G0,G1)+')"></span>';
+    [1,2,3,4].forEach(function(s){
+      var v=r.v[s-1], val=(r.exact?"":"≈")+v.toFixed(2), rc=(r.ci&&r.ci[s-1]&&r.ci[s-1].length===2)?r.ci[s-1]:null, rcTip=rc?'<br>95% CI '+ciTxt(rc):'';
+      h+='<button type="button" class="dot '+(T(s)==="ai"?"a":"h")+'" style="left:'+px(v,G0,G1)+'" data-tip="'+nm(s)+'<br>'+esc(r.label)+' ('+r.n+'): <b>'+val+'</b>'+rcTip+'" aria-label="'+nm(s)+', '+esc(r.label)+', '+val+'">'+mk(s,17,true)+'</button>';
+    });
+    h+='</div></div></div>';
+  });
+  $("#sg").innerHTML=h;
+  var gt=GTEST[sgSel];
+  $("#sg-test").innerHTML='<b style="font-family:var(--f-display)">Do the groups rank the stories differently?</b><span class="pv">Ordinal model p = '+gt.ord+'</span><span class="pv">Linear model p = '+gt.lin+'</span><span class="pill neutral">No significant difference</span>';
+  $("#sg-text").innerHTML=d.text.map(function(t){return '<p>'+esc(t)+'</p>'}).join("");
+}
+$("#sg-seg").addEventListener("click",function(e){var b=e.target.closest("button[data-k]"); if(!b) return; sgSel=b.getAttribute("data-k"); renderSG(); $("#sg-"+sgSel).focus();});
+$("#sg").addEventListener("click",function(e){
+  var b=e.target.closest("[data-grp]"); if(!b) return;
+  setGroup(b.getAttribute("data-grp"));
+  $("#explorer").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+});
+renderSG();
+
+/* hooks for the "Edit data" panel */
+window.__reportData = D;
+window.__reportRender = function(){
+  renderSamples(); renderStoryLinks(); renderTimeline(); renderDemo(); renderMethods();
+  renderStoryChips(); renderRatings(); renderFav(); renderGrpSeg(); renderHM(); renderDetail(); renderSG();
+};
+
+/* ================= nav highlighting ================= */
+var navLinks=$$("#nav a"), map={};
+navLinks.forEach(function(a){map[a.getAttribute("href").slice(1)]=a});
+var secIds=["overview","process","readers","methods","results","groups","quotes","challenges","conclusions"];
+var secAlias={abstract:"overview"};
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var id=secAlias[en.target.id]||en.target.id, a=map[id]; if(!a) return;
+      navLinks.forEach(function(l){l.classList.toggle("on",l===a)});
+      var nav=$("#nav"); nav.scrollTo({left:Math.max(0,a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2),behavior:"auto"});
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  $$("main section").forEach(function(s){io.observe(s)});
+}
+})();
+</script>
+<script id="report-editor">
+/* "Edit text" + "Edit data": edit the writing in place and the chart/table data in a side panel, then save as a new version of this page. */
+(function(){
+  "use strict";
+  var src = window.__reportSrc, live = window.__reportEditables, pick = window.__reportPick;
+  var D = window.__reportData, rerender = window.__reportRender || function(){};
+  if (!src || !live || !live.length || !pick) return;
+  var HEAD = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
+  var STASH = "report-unsaved-edits-v2";
+  var ALLOW = {b:1,strong:1,i:1,em:1,u:1,s:1,br:1,span:1,small:1,sup:1,sub:1,a:1,code:1,cite:1};
+  var art = null, editing = false, dirty = {}, orig = [], dataDirty = false, snapshot = null;
+  var index = new Map(); live.forEach(function(el, i){ index.set(el, i); });
+
+  var css = document.createElement("style");
+  css.textContent =
+    "#ed-bar{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px);background:var(--ink,#15171C);color:var(--bg,#fff);font:500 13px/1.3 var(--f-display,system-ui),system-ui,sans-serif;padding:8px;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.22)}" +
+    "#ed-bar button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;background:rgba(127,127,127,.25);color:inherit}" +
+    "#ed-bar button.pri{background:var(--ai,#EB6834);color:#fff}" +
+    "#ed-bar button:disabled{opacity:.5;cursor:default}" +
+    "#ed-bar .st{padding:0 6px;opacity:.85}" +
+    "body.ed-mode [data-ed]{outline:1.5px dashed var(--ai,#EB6834);outline-offset:3px;border-radius:2px;cursor:text}" +
+    "body.ed-mode [data-ed]:focus{outline-style:solid;background:rgba(235,104,52,.06)}" +
+    "#ed-data{position:fixed;top:0;right:0;bottom:0;z-index:65;width:min(480px,100vw);background:var(--surface,#fff);color:var(--ink,#15171C);border-left:1px solid var(--line,#ddd);box-shadow:-12px 0 32px rgba(0,0,0,.14);overflow:auto;font:400 14px/1.45 var(--f-display,system-ui),system-ui,sans-serif;padding:0 16px 120px}" +
+    "#ed-data .hd{position:sticky;top:0;z-index:1;background:var(--surface,#fff);padding:16px 0 12px;border-bottom:1px solid var(--line,#ddd);display:flex;gap:10px;align-items:flex-start;justify-content:space-between}" +
+    "#ed-data .hd h2{font:700 18px var(--f-display,system-ui);margin:0}" +
+    "#ed-data .hd p{margin:4px 0 0;font-size:13px;color:var(--ink-2,#555)}" +
+    "#ed-data .x{border:1px solid var(--line-2,#ccc);background:none;color:inherit;border-radius:8px;padding:6px 10px;cursor:pointer;font:600 13px var(--f-display,system-ui)}" +
+    "#ed-data details{border-bottom:1px solid var(--line,#ddd)}" +
+    "#ed-data summary{cursor:pointer;padding:12px 0;font:700 15px var(--f-display,system-ui)}" +
+    "#ed-data .sec{padding:0 0 14px;display:grid;gap:12px}" +
+    "#ed-data .grp{display:grid;gap:8px;padding:10px 12px;background:var(--bg,#f4f4f6);border-radius:10px}" +
+    "#ed-data .grp > b{font:600 13px var(--f-display,system-ui)}" +
+    "#ed-data label{display:grid;gap:3px;font:500 12px var(--f-display,system-ui);color:var(--ink-2,#555)}" +
+    "#ed-data input,#ed-data textarea,#ed-data select{font:400 13px/1.4 var(--f-display,system-ui),system-ui,sans-serif;color:var(--ink,#111);background:var(--surface,#fff);border:1px solid var(--line-2,#ccc);border-radius:6px;padding:5px 7px;width:100%;min-width:0;box-sizing:border-box}" +
+    "#ed-data textarea{resize:vertical}" +
+    "#ed-data .row{display:grid;gap:6px;align-items:end}" +
+    "#ed-data .gridt{display:grid;gap:4px;align-items:center;font:500 12px var(--f-display,system-ui);color:var(--ink-2,#555)}" +
+    "#ed-data .hint{font-size:12px;color:var(--muted,#777);margin:0}" +
+    "@media print{#ed-bar,#ed-data{display:none}}";
+  document.head.appendChild(css);
+
+  var bar = document.createElement("div");
+  bar.id = "ed-bar"; bar.hidden = true;
+  bar.innerHTML = '<span class="st" id="ed-st" aria-live="polite"></span>' +
+    '<button type="button" id="ed-cancel" hidden>Cancel</button>' +
+    '<button type="button" id="ed-data-btn" hidden aria-expanded="false">Edit data</button>' +
+    '<button type="button" id="ed-save" class="pri" hidden>Save changes</button>' +
+    '<button type="button" id="ed-edit" class="pri">Edit page</button>';
+  document.body.appendChild(bar);
+  var st = bar.querySelector("#ed-st"), bEdit = bar.querySelector("#ed-edit"), bData = bar.querySelector("#ed-data-btn"),
+      bSave = bar.querySelector("#ed-save"), bCancel = bar.querySelector("#ed-cancel");
+  var panel = null;
+  function say(t){ st.textContent = t || ""; }
+  function count(){ return Object.keys(dirty).length + (dataDirty ? 1 : 0); }
+  function refresh(){
+    bEdit.hidden = editing; bSave.hidden = !editing; bCancel.hidden = !editing; bData.hidden = !editing || !D;
+    bSave.disabled = !count();
+    var n = Object.keys(dirty).length;
+    var parts = [];
+    if (n) parts.push(n + " text change" + (n === 1 ? "" : "s"));
+    if (dataDirty) parts.push("data changed");
+    say(editing ? (parts.length ? parts.join(", ") + " · not saved" : "Click outlined text to edit it, or open Edit data") : "");
+  }
+
+  /* ---------------- data helpers ---------------- */
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function fill(target, from){
+    if (Array.isArray(target)) { target.length = 0; from.forEach(function(v){ target.push(v); }); return; }
+    Object.keys(target).forEach(function(k){ if (!(k in from)) delete target[k]; });
+    Object.keys(from).forEach(function(k){ target[k] = from[k]; });
+  }
+  function restoreData(from){
+    Object.keys(from).forEach(function(k){
+      if (D[k] && typeof D[k] === "object" && from[k] && typeof from[k] === "object") fill(D[k], clone(from[k]));
+      else D[k] = clone(from[k]);
+    });
+  }
+  function getP(path){ return path.reduce(function(o, k){ return o == null ? o : o[k]; }, D); }
+  function setP(path, v){ var o = D; for (var i = 0; i < path.length - 1; i++) o = o[path[i]]; o[path[path.length - 1]] = v; }
+  var timer = null;
+  function scheduleRender(){ clearTimeout(timer); timer = setTimeout(function(){ try { rerender(); } catch (e) { say("That value can't be shown. Check the format."); } }, 250); }
+
+  /* ---------------- data panel ---------------- */
+  function el(tag, attrs, kids){
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function(k){ if (k === "text") e.textContent = attrs[k]; else if (k === "cls") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); });
+    (kids || []).forEach(function(c){ if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return e;
+  }
+  /* kind: text | num | area | lines | select */
+  function field(path, label, kind, opts){
+    kind = kind || "text"; opts = opts || {};
+    var v = getP(path), input;
+    if (kind === "area" || kind === "lines") {
+      input = el("textarea", {rows: String(opts.rows || 3)});
+      input.value = kind === "lines" ? (v || []).join("\n") : (v == null ? "" : v);
+    } else if (kind === "select") {
+      input = el("select");
+      opts.options.forEach(function(o){ input.appendChild(el("option", {value: o[0], text: o[1]})); });
+      input.value = v;
+    } else {
+      input = el("input", {type: kind === "num" ? "number" : "text"});
+      if (kind === "num") input.step = "any";
+      input.value = v == null ? "" : v;
+    }
+    input.setAttribute("data-path", JSON.stringify(path));
+    input.setAttribute("data-kind", kind);
+    if (opts.aria) input.setAttribute("aria-label", opts.aria);
+    return label ? el("label", null, [label, input]) : input;
+  }
+  function row(cols, kids){ var r = el("div", {cls: "row"}, kids); r.style.gridTemplateColumns = cols; return r; }
+  function grp(title, kids){ return el("div", {cls: "grp"}, [title ? el("b", {text: title}) : null].concat(kids)); }
+  function section(title, hint, build){
+    var body = el("div", {cls: "sec"});
+    var d = el("details", null, [el("summary", {text: title}), body]);
+    var built = false;
+    d.addEventListener("toggle", function(){
+      if (d.open && !built) { built = true; if (hint) body.appendChild(el("p", {cls: "hint", text: hint})); build(body); }
+    });
+    return d;
+  }
+  var STORY = function(s){ return "Story " + s + (D.S[s] ? " (" + (D.S[s].type === "ai" ? "AI" : "human") + ")" : ""); };
+  var CHECKS = [["holds","✓ Holds"],["mostly","~ Mostly"],["partly","~ Not exactly"],["fails","✗ Not met"],["unchecked","? Not assessed"]];
+
+  function buildPanel(){
+    panel = el("aside", {id: "ed-data", "aria-label": "Edit data"});
+    var close = el("button", {type: "button", cls: "x", text: "Close"});
+    close.addEventListener("click", function(){ togglePanel(false); });
+    panel.appendChild(el("div", {cls: "hd"}, [el("div", null, [el("h2", {text: "Edit data"}), el("p", {text: "Charts and tables update as you type. Use Save changes to keep them."})]), close]));
+
+    panel.appendChild(section("Stories", "Favorite counts and overall averages feed the taste test and the favorite chart.", function(b){
+      [1,2,3,4].forEach(function(s){
+        b.appendChild(grp(STORY(s), [
+          row("1fr 1fr", [field(["S", String(s), "fav"], "Picked as favorite", "num"), field(["S", String(s), "overall"], "Overall average", "num")]),
+          field(["S", String(s), "src"], "Shown when answers are revealed"),
+          field(["S", String(s), "url"], "Link to the story")
+        ]));
+      });
+    }));
+
+    panel.appendChild(section("Average ratings by category", "Mean rating out of 5 for each story.", function(b){
+      var g = el("div", {cls: "gridt"}); g.style.gridTemplateColumns = "96px repeat(4, minmax(0,1fr))";
+      g.appendChild(el("span"));
+      [1,2,3,4].forEach(function(s){ g.appendChild(el("span", {text: "Story " + s})); });
+      D.CATS.forEach(function(c){
+        g.appendChild(el("span", {text: c}));
+        [0,1,2,3].forEach(function(i){ g.appendChild(field(["RATINGS", c, i], null, "num", {aria: c + ", Story " + (i + 1)})); });
+      });
+      b.appendChild(g);
+    }));
+
+    panel.appendChild(section("95% confidence intervals", "Lower and upper end of each interval. Rating intervals are within-reader (Cousineau–Morey); pair gaps are rating points.", function(b){
+      if (!D.CI) D.CI = {};
+      var g = el("div", {cls: "gridt"}); g.style.gridTemplateColumns = "80px repeat(4, minmax(0,1fr))";
+      g.appendChild(el("span"));
+      [1,2,3,4].forEach(function(s){ g.appendChild(el("span", {text: "S" + s + " low · high"})); });
+      D.CATS.forEach(function(c){
+        if (!D.CI[c]) D.CI[c] = [[null,null],[null,null],[null,null],[null,null]];
+        g.appendChild(el("span", {text: c}));
+        [0,1,2,3].forEach(function(i){ g.appendChild(row("1fr 1fr", [field(["CI", c, i, 0], null, "num", {aria: c + ", Story " + (i + 1) + ", low"}), field(["CI", c, i, 1], null, "num", {aria: c + ", Story " + (i + 1) + ", high"})])); });
+      });
+      b.appendChild(grp("Average ratings", [g]));
+      b.appendChild(grp("Rating gap for each pair (all readers)", D.PAIRS.map(function(pr, i){ if (!D.TABLE2[i].ci) D.TABLE2[i].ci = [null,null]; return row("80px 1fr 1fr", [el("span", {text: pr[0] + " vs " + pr[1]}), field(["TABLE2", i, "ci", 0], null, "num", {aria: pr[0] + " vs " + pr[1] + ", low"}), field(["TABLE2", i, "ci", 1], null, "num", {aria: pr[0] + " vs " + pr[1] + ", high"})]); })));
+    }));
+
+    panel.appendChild(section("Story-against-story tests (all readers)", "Overall score for each pair. p-values are text, so you can write <.001.", function(b){
+      D.PAIRS.forEach(function(pr, i){
+        b.appendChild(grp("Story " + pr[0] + " vs Story " + pr[1], [
+          row("1fr 1fr 1fr 1fr", [
+            field(["TABLE2", i, "d"], "Mean gap"),
+            field(["TABLE2", i, "pref", 0], "Preferred " + pr[0], "num"),
+            field(["TABLE2", i, "pref", 1], "Preferred " + pr[1], "num"),
+            field(["TABLE2", i, "pref", 2], "Tied", "num")]),
+          row("1fr 1fr 1fr 1fr", D.TESTS.map(function(t, j){ return field(["TABLE2", i, "p", j], t.replace(" signed-rank", "")); }))
+        ]));
+      });
+    }));
+
+    panel.appendChild(section("p-value grid by reader group", "Each cell is the higher-rated story, a space, then the Holm-corrected p-value (for example 4 .002). Use 0 when neither story is listed. Under each reader group: the four overall tests for each pair.", function(b){
+      Object.keys(D.GROUPS).forEach(function(k){
+        var g = D.GROUPS[k];
+        var grid = el("div", {cls: "gridt"}); grid.style.gridTemplateColumns = "64px repeat(" + D.CATS.length + ", minmax(0,1fr))";
+        grid.appendChild(el("span"));
+        D.CAT_S.forEach(function(c){ grid.appendChild(el("span", {text: c})); });
+        D.PAIRS.forEach(function(pr, r){
+          grid.appendChild(el("span", {text: pr[0] + " vs " + pr[1]}));
+          D.CATS.forEach(function(_, c){ grid.appendChild(field(["GROUPS", k, "rows", r, c], null, "text", {aria: g.label + ", " + pr[0] + " vs " + pr[1] + ", " + D.CATS[c]})); });
+        });
+        var kids = [row("2fr 1fr 70px", [field(["GROUPS", k, "label"], "Name"), field(["GROUPS", k, "short"], "Button"), field(["GROUPS", k, "n"], "Readers", "num")]), grid];
+        (g.t2 || []).forEach(function(t, i){ var pr = D.PAIRS[i]; kids.push(row("64px repeat(4, minmax(0,1fr))", [el("span", {text: pr[0] + " vs " + pr[1]})].concat(D.TESTS.map(function(tn, j){ return field(["GROUPS", k, "t2", i, "p", j], i === 0 ? tn.replace(" signed-rank", "") : null, "text", {aria: g.label + ", " + pr[0] + " vs " + pr[1] + ", " + tn}); })))); });
+        b.appendChild(grp(g.label, kids));
+      });
+    }));
+
+    panel.appendChild(section("Reader groups (AI literacy, literature)", "Averages for the dot chart, the group comparison test, and the explanation under it.", function(b){
+      ["ai", "lit"].forEach(function(k){
+        var sg = D.SUBG[k];
+        var kids = [field(["SUBG", k, "title"], "Chart title"),
+          row("1fr 1fr", [field(["GTEST", k, "ord"], "Ordinal model p"), field(["GTEST", k, "lin"], "Linear model p")])];
+        sg.rows.forEach(function(r, i){
+          kids.push(row("2fr 60px repeat(4, minmax(0,1fr))", [
+            field(["SUBG", k, "rows", i, "label"], i === 0 ? "Group" : null),
+            field(["SUBG", k, "rows", i, "n"], i === 0 ? "n" : null, "num"),
+            field(["SUBG", k, "rows", i, "v", 0], i === 0 ? "S1" : null, "num"),
+            field(["SUBG", k, "rows", i, "v", 1], i === 0 ? "S2" : null, "num"),
+            field(["SUBG", k, "rows", i, "v", 2], i === 0 ? "S3" : null, "num"),
+            field(["SUBG", k, "rows", i, "v", 3], i === 0 ? "S4" : null, "num")]));
+        });
+        sg.text.forEach(function(t, i){ kids.push(field(["SUBG", k, "text", i], "Paragraph " + (i + 1), "area", {rows: 4})); });
+        b.appendChild(grp(k === "ai" ? "AI literacy" : "Literature background", kids));
+      });
+    }));
+
+    panel.appendChild(section("Demographics", "Bar counts and the sentence under each chart.", function(b){
+      D.DEMO.forEach(function(d, i){
+        var kids = [field(["DEMO", i, "label"], "Tab name")];
+        d.rows.forEach(function(r, j){ kids.push(row("1fr 80px", [field(["DEMO", i, "rows", j, 0], j === 0 ? "Answer" : null), field(["DEMO", i, "rows", j, 1], j === 0 ? "Readers" : null, "num")])); });
+        kids.push(field(["DEMO", i, "take"], "Takeaway", "area", {rows: 2}));
+        b.appendChild(grp(d.label, kids));
+      });
+    }));
+
+    panel.appendChild(section("Statistical tests", "The text inside each test in the Tests section.", function(b){
+      D.METHODS.forEach(function(m, i){
+        var kids = [field(["METHODS", i, "name"], "Name"), field(["METHODS", i, "what"], "One-line summary"), field(["METHODS", i, "body"], "Explanation", "area", {rows: 4})];
+        (m.checks || []).forEach(function(c, j){
+          kids.push(row("110px 1fr", [field(["METHODS", i, "checks", j, 0], j === 0 ? "Condition" : null, "select", {options: CHECKS}), field(["METHODS", i, "checks", j, 1], j === 0 ? "Name" : null)]));
+          kids.push(field(["METHODS", i, "checks", j, 2], null, "text", {aria: "Note"}));
+        });
+        b.appendChild(grp(m.name, kids));
+      });
+    }));
+
+    panel.appendChild(section("Survey sections", "One line per bullet.", function(b){
+      D.SURVEY.forEach(function(s, i){
+        b.appendChild(grp(s.n + ". " + s.t, [field(["SURVEY", i, "t"], "Section name"), field(["SURVEY", i, "d"], "What it asked", "lines", {rows: 3})]));
+      });
+    }));
+
+    panel.addEventListener("input", function(e){
+      var t = e.target, p = t.getAttribute && t.getAttribute("data-path"); if (!p) return;
+      var path = JSON.parse(p), kind = t.getAttribute("data-kind"), v = t.value;
+      if (kind === "num") { if (v.trim() === "" || isNaN(parseFloat(v))) return; v = parseFloat(v); }
+      else if (kind === "lines") v = v.split("\n").map(function(x){ return x.trim(); }).filter(Boolean);
+      setP(path, v);
+      dataDirty = true; refresh(); scheduleRender();
+    });
+    panel.addEventListener("change", function(e){ if (e.target.tagName === "SELECT") e.target.dispatchEvent(new Event("input", {bubbles: true})); });
+    document.body.appendChild(panel);
+  }
+  function togglePanel(open){
+    if (open && !panel) buildPanel();
+    if (panel) panel.hidden = !open;
+    bData.setAttribute("aria-expanded", String(!!open));
+    bData.textContent = open ? "Hide data" : "Edit data";
+  }
+  bData.addEventListener("click", function(){ togglePanel(!panel || panel.hidden); });
+
+  /* ---------------- text editing ---------------- */
+  function enter(){
+    editing = true;
+    if (D && !snapshot) snapshot = clone(D);
+    document.body.classList.add("ed-mode");
+    live.forEach(function(el, i){
+      orig[i] = el.innerHTML;
+      el.setAttribute("contenteditable", "true");
+      el.setAttribute("data-ed", "");
+    });
+    refresh();
+  }
+  function leave(restore){
+    live.forEach(function(el, i){
+      if (restore && dirty[i]) el.innerHTML = orig[i];
+      el.removeAttribute("contenteditable");
+      el.removeAttribute("data-ed");
+    });
+    if (restore && dataDirty && snapshot) { restoreData(snapshot); rerender(); }
+    if (panel) { panel.remove(); panel = null; }
+    togglePanel(false);
+    dirty = {}; dataDirty = false; snapshot = null; editing = false;
+    document.body.classList.remove("ed-mode");
+    refresh();
+  }
+  function owner(node){
+    var e = node && (node.nodeType === 1 ? node : node.parentElement);
+    e = e && e.closest("[data-ed]");
+    return e && index.has(e) ? e : null;
+  }
+
+  document.addEventListener("input", function(e){
+    if (!editing) return;
+    var o = owner(e.target); if (!o) return;
+    dirty[index.get(o)] = true; refresh();
+  });
+  document.addEventListener("paste", function(e){
+    if (!editing || !owner(e.target)) return;
+    e.preventDefault();
+    var t = (e.clipboardData || window.clipboardData).getData("text/plain").replace(/\s*\n\s*/g, " ");
+    document.execCommand("insertText", false, t);
+  });
+  document.addEventListener("keydown", function(e){
+    if (!editing) return;
+    if (e.key === "s" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (count()) save(); return; }
+    if (owner(e.target) && e.key === "Enter" && !e.shiftKey) e.preventDefault();
+  }, true);
+  document.addEventListener("click", function(e){
+    if (editing && owner(e.target) && e.target.closest("a")) e.preventDefault();
+  }, true);
+  window.addEventListener("beforeunload", function(e){
+    if (editing && count()) { e.preventDefault(); e.returnValue = ""; }
+  });
+
+  function clean(html){
+    var t = document.createElement("template"); t.innerHTML = html;
+    (function walk(n){
+      Array.prototype.slice.call(n.childNodes).forEach(function(c){
+        if (c.nodeType === 3) return;
+        if (c.nodeType !== 1) { c.remove(); return; }
+        var tag = c.tagName.toLowerCase();
+        walk(c);
+        if (tag === "div" || tag === "p") {
+          var kids = Array.prototype.slice.call(c.childNodes);
+          if (c.previousSibling) kids.unshift(document.createElement("br"));
+          c.replaceWith.apply(c, kids); return;
+        }
+        if (!ALLOW[tag]) { c.replaceWith.apply(c, Array.prototype.slice.call(c.childNodes)); return; }
+        Array.prototype.slice.call(c.attributes).forEach(function(a){
+          var k = a.name;
+          if (k === "class") return;
+          if (tag === "a" && (k === "target" || k === "rel")) return;
+          if (tag === "a" && k === "href" && /^(https?:|#|mailto:)/i.test(a.value)) return;
+          c.removeAttribute(k);
+        });
+      });
+    })(t.content);
+    return t.innerHTML.replace(/&nbsp;/g, " ").replace(/ {2,}/g, " ").replace(/(<br>)+$/, "").trim();
+  }
+
+  function build(){
+    var d = new DOMParser().parseFromString("<!doctype html><html><head></head><body>" + src + "</body></html>", "text/html");
+    var list = pick(d);
+    if (list.length !== live.length) throw new Error("structure");
+    Object.keys(dirty).forEach(function(i){
+      list[i].innerHTML = clean(live[i].innerHTML);
+      if (!list[i].textContent.trim()) list[i].remove();   /* text deleted completely: drop the empty element */
+    });
+    var ds = d.getElementById("report-data");
+    if (ds && D && dataDirty) ds.textContent = "\n" + JSON.stringify(D, null, 1).replace(/</g, "\\u003c") + "\n";
+    var tail = ["report-capture", "report-main", "report-editor"].map(function(id){
+      var s = document.getElementById(id); return s ? s.outerHTML : "";
+    }).join("\n");
+    return HEAD + "\n" + d.body.innerHTML + tail + "\n</body></html>";
+  }
+
+  function stash(){
+    try {
+      var o = {t: {}, d: dataDirty ? D : null};
+      Object.keys(dirty).forEach(function(i){ o.t[i] = live[i].innerHTML; });
+      sessionStorage.setItem(STASH, JSON.stringify(o));
+    } catch (e) {}
+  }
+  function readOnly(){ leave(true); bar.hidden = false; bEdit.hidden = true; say("You can view this page but not edit it."); }
+
+  var tried = false;
+  function save(){
+    if (!art || !count()) return;
+    var html;
+    try { html = build(); } catch (e) { say("Couldn't prepare the save. Reload the page and try again."); return; }
+    bSave.disabled = true; bCancel.disabled = true; say("Saving…");
+    stash();
+    art.publish(html).then(function(){
+      try { sessionStorage.removeItem(STASH); } catch (e) {}
+      dirty = {}; dataDirty = false; say("Saved. Reloading…");
+    }).catch(function(err){
+      bSave.disabled = false; bCancel.disabled = false;
+      var code = err && err.code;
+      if (code === "conflict") { dirty = {}; dataDirty = false; say("A newer version was saved first. Reloading with your edits kept…"); return; }
+      try { sessionStorage.removeItem(STASH); } catch (e) {}
+      if (code === "not_writer" || code === "not_granted" || code === "not_declared" || code === "consent_required" || code === "capability_disabled" || code === "capability_removed") { readOnly(); return; }
+      if (code === "rate_limited") { say("Saving too often. Wait a minute, then save again."); return; }
+      if (code === "too_large") { say("The page is too large to save."); return; }
+      if (code === "invalid_content" || code === "transform_error") { say("Couldn't save this edit."); return; }
+      if (!tried) { tried = true; say("Retrying…"); setTimeout(function(){ tried = true; save(); }, 1200 + Math.random() * 800); return; }
+      say("Couldn't save. Your edits are still here; try again.");
+    });
+  }
+
+  bEdit.addEventListener("click", enter);
+  bCancel.addEventListener("click", function(){ leave(true); });
+  bSave.addEventListener("click", function(){ tried = false; save(); });
+
+  function restore(){
+    var raw = null;
+    try { raw = sessionStorage.getItem(STASH); sessionStorage.removeItem(STASH); } catch (e) {}
+    if (!raw) return;
+    var o; try { o = JSON.parse(raw); } catch (e) { return; }
+    enter();
+    Object.keys(o.t || {}).forEach(function(i){ if (live[i]) { live[i].innerHTML = o.t[i]; dirty[i] = true; } });
+    if (o.d && D) { restoreData(o.d); dataDirty = true; rerender(); }
+    refresh();
+  }
+
+  function boot(){
+    if (!window.claude || typeof window.claude.use !== "function") return false;
+    window.claude.use("artifact").then(function(a){
+      if (!a) return;
+      art = a; bar.hidden = false; refresh(); restore();
+    }).catch(function(){});
+    return true;
+  }
+  if (!boot()) window.addEventListener("load", function(){ boot(); }, { once: true });
+})();
+</script>
+</body></html>
